@@ -12,6 +12,7 @@ use tele2runner_core::extras::{open_achievements_window, open_log_viewer_window,
 use tele2runner_core::gui::{open_bottle_window, open_settings_window, open_tutorial_window, ProgressWindow};
 use tele2runner_core::player::open_media_player_window;
 use tele2runner_core::{
+    check_github_updates, format_update_message, open_url_in_browser, tr_runner, tr_tray, tr_update,
     apply_process_priority, archive_all_bins, backup_config_file, beep_done, benchmark_cache_disk, check_drives_status, cleanup_expired_bins, clear_all_bins, close_steam_window_to_tray, deep_clean_cache, kill_steam_tree, restart_explorer, restore_latest_backup,
     collect_files, decompress_xz_if_needed, format_eta, format_stats_summary,
     get_daily_quote, human_size, load_config, log_line, roll_quote, show_popup, Config,
@@ -220,12 +221,12 @@ fn main() {
         return;
     }
     if args.iter().any(|a| a == "--version") {
-        show_popup("Tele2Runner", "Tele2Runner 1.0 beta 1 Full-Rust Ultimate (0 консолей, 0 Python GUI)");
+        show_popup("Tele2Runner", "Tele2Runner 1.0 beta 2 Full-Rust Ultimate (0 консолей, 0 Python GUI)");
         return;
     }
     if args.iter().any(|a| a == "--preview") {
-        let msg = "Tele2Runner 1.0 beta 1 — Полный предпоказ всех функций:\n\n• Ядро кэширования (0 консолей, чистый Rust + Win32)\n• 5 вкладок настроек (--settings): Основные, Кэш и скорость, Steam, Темы и логи, Профили и ещё\n• 4 темы (Telegram, Dark, Midnight, Light) и 4 быстрых профиля\n• Нативное окно прогресса с GDI-баром, скоростью, ETA, цитатой и троттлингом ~50 мс\n• Нативный медиа-плеер (--player) с 5 озвученными MP4-уроками\n• Анимированное видео-обучение (--tutorial)\n• Бутылка удачи (--bottle) и мини-игра «Поймай пакет (+50 МБ)» (--minigame)\n• Достижения и статистика (--achievements)\n• Менеджер игр Steam с поиском и Pin/Unpin (--steam-manager)\n• Живые логи (--logs), бенчмарк D: (--bench), проверка дисков (--check-drives)\n• Архивация .t2bin (.xz), очистка TTL, глубокая очистка (--deep-clean)\n• Бэкап/восстановление конфига (--backup-config / --restore-backup)\n• Аварийные утилиты: Убить Steam (--kill-steam) и Рестарт Проводника (--restart-explorer)\n• Фирменная иконка tele2runner.ico в трее и меню Проводника";
-        show_popup("Полный предпоказ — Tele2Runner 1.0 beta 1", msg);
+        let msg = "Tele2Runner 1.0 beta 2 — Полный предпоказ всех функций:\n\n• Ядро кэширования (0 консолей, чистый Rust + Win32)\n• 5 вкладок настроек (--settings): Основные, Кэш и скорость, Steam, Темы и логи, Профили и ещё\n• 4 темы (Telegram, Dark, Midnight, Light) и 4 быстрых профиля\n• Нативное окно прогресса с GDI-баром, скоростью, ETA, цитатой и троттлингом ~50 мс\n• Нативный медиа-плеер (--player) с 5 озвученными MP4-уроками\n• Анимированное видео-обучение (--tutorial)\n• Бутылка удачи (--bottle) и мини-игра «Поймай пакет (+50 МБ)» (--minigame)\n• Достижения и статистика (--achievements)\n• Менеджер игр Steam с поиском и Pin/Unpin (--steam-manager)\n• Живые логи (--logs), бенчмарк D: (--bench), проверка дисков (--check-drives)\n• Архивация .t2bin (.xz), очистка TTL, глубокая очистка (--deep-clean)\n• Бэкап/восстановление конфига (--backup-config / --restore-backup)\n• Аварийные утилиты: Убить Steam (--kill-steam) и Рестарт Проводника (--restart-explorer)\n• Фирменная иконка tele2runner.ico в трее и меню Проводника";
+        show_popup("Полный предпоказ — Tele2Runner 1.0 beta 2", msg);
         return;
     }
     if args.iter().any(|a| a == "--player") { open_media_player_window(); return; }
@@ -238,16 +239,32 @@ fn main() {
         return;
     }
     if args.iter().any(|a| a == "--bench") {
-        show_popup("Бенчмарк диска D:", &benchmark_cache_disk(&cfg));
+        show_popup(tr_runner(&cfg.language, "bench_title"), &benchmark_cache_disk(&cfg));
         return;
     }
+    if args.iter().any(|a| a == "--check-updates") {
+        let l = cfg.language.as_str();
+        match check_github_updates(true) {
+            Ok(info) => {
+                let text = format_update_message(&info, l);
+                show_popup(tr_update(l, "title"), &text);
+                if info.has_update {
+                    open_url_in_browser(&info.html_url);
+                }
+            }
+            Err(e) if e == "NONE" => show_popup(tr_update(l, "title"), tr_update(l, "no_rel")),
+            Err(e) => show_popup(tr_update(l, "title"), &format!("{}:\n{}", tr_update(l, "err_net"), e)),
+        }
+        return;
+    }
+
     if args.iter().any(|a| a == "--check-drives") {
-        show_popup("Проверка дисков", &check_drives_status(&cfg));
+        show_popup(tr_runner(&cfg.language, "drives_title"), &check_drives_status(&cfg));
         return;
     }
     if args.iter().any(|a| a == "--clean-bins") {
         let n = clear_all_bins(&cfg);
-        show_popup("Очистка .t2bin", &format!("Удалено файлов: {}", n));
+        show_popup(tr_runner(&cfg.language, "clean_bins"), &format!("{}: {}", tr_runner(&cfg.language, "deleted_files"), n));
         return;
     }
     if args.iter().any(|a| a == "--achievements") { open_achievements_window(); return; }
@@ -256,54 +273,54 @@ fn main() {
     if args.iter().any(|a| a == "--steam-manager") { open_steam_manager_window(); return; }
     if args.iter().any(|a| a == "--deep-clean") {
         let (n, b) = deep_clean_cache(&cfg);
-        show_popup("Глубокая очистка", &format!("Удалено мусорных файлов: {}\nОсвобождено: {}", n, human_size(b)));
+        show_popup(tr_runner(&cfg.language, "deep_clean"), &format!("{}: {}\n{}: {}", tr_runner(&cfg.language, "junk_deleted"), n, tr_runner(&cfg.language, "freed"), human_size(b)));
         return;
     }
     if args.iter().any(|a| a == "--kill-steam") { kill_steam_tree(); return; }
     if args.iter().any(|a| a == "--restart-explorer") { restart_explorer(); return; }
     if args.iter().any(|a| a == "--backup-config") {
         match backup_config_file() {
-            Ok(p) => show_popup("Бэкап конфига", &format!("Сохранено:\n{}", p.display())),
-            Err(e) => show_popup("Ошибка бэкапа", &e),
+            Ok(p) => show_popup(tr_runner(&cfg.language, "backup_title"), &format!("{}:\n{}", tr_runner(&cfg.language, "saved_to"), p.display())),
+            Err(e) => show_popup(tr_runner(&cfg.language, "backup_err"), &e),
         }
         return;
     }
     if args.iter().any(|a| a == "--restore-backup") {
         match restore_latest_backup() {
-            Ok(p) => show_popup("Восстановление", &format!("Восстановлено из:\n{}", p.display())),
-            Err(e) => show_popup("Ошибка", &e),
+            Ok(p) => show_popup(tr_runner(&cfg.language, "restore_title"), &format!("{}:\n{}", tr_runner(&cfg.language, "restored_from"), p.display())),
+            Err(e) => show_popup(tr_runner(&cfg.language, "err_title"), &e),
         }
         return;
     }
     if args.iter().any(|a| a == "--stats") {
-        show_popup("Статистика Tele2Runner", &format_stats_summary(&cfg));
+        show_popup(tr_tray(&cfg.language, "p_stats"), &format_stats_summary(&cfg));
         return;
     }
     if args.iter().any(|a| a == "--daily-quote") {
-        show_popup("📅 Цитата дня", &get_daily_quote());
+        show_popup(tr_tray(&cfg.language, "p_daily"), &get_daily_quote());
         return;
     }
     if args.iter().any(|a| a == "--quote") {
         let (q, is_rare) = roll_quote();
-        let title = if is_rare { "✨ РЕДКАЯ ЦИТАТА — Tele2Runner" } else { "🎲 Цитата — Tele2Runner" };
+        let title = if is_rare { tr_tray(&cfg.language, "p_rare") } else { tr_tray(&cfg.language, "p_quote") };
         show_popup(title, &q);
         return;
     }
     if args.iter().any(|a| a == "--clean-ttl") {
         let n = cleanup_expired_bins(&cfg);
-        show_popup("Очистка TTL", &format!("Удалено устаревших архивов: {}", n));
+        show_popup(tr_tray(&cfg.language, "p_ttl"), &format!("{}: {}", tr_tray(&cfg.language, "p_ttl_msg"), n));
         return;
     }
     if args.iter().any(|a| a == "--archive-bins") {
         let n = archive_all_bins(&cfg);
-        show_popup("Архивация .t2bin", &format!("Сжато файлов в .xz: {}", n));
+        show_popup(tr_runner(&cfg.language, "archive_title"), &format!("{}: {}", tr_runner(&cfg.language, "archived_files"), n));
         return;
     }
     if args.iter().any(|a| a == "--clean-cache") {
         let _ = fs::remove_dir_all(&cfg.cache_dir);
         let _ = fs::create_dir_all(&cfg.cache_dir);
         log_line(&cfg, "Кэш очищен вручную (--clean-cache).");
-        show_popup("Tele2Runner", &format!("Кэш очищен:\n{}", cfg.cache_dir.display()));
+        show_popup("Tele2Runner", &format!("{}:\n{}", tr_runner(&cfg.language, "cache_cleared"), cfg.cache_dir.display()));
         return;
     }
 
@@ -378,10 +395,10 @@ fn main() {
     let mut child = match cmd.spawn() {
         Ok(c) => c,
         Err(e) => {
-            let msg = format!("Не удалось запустить {}: {}", launch_exe.display(), e);
+            let msg = format!("{} {}: {}", tr_runner(&cfg.language, "launch_failed"), launch_exe.display(), e);
             log_line(&cfg, &msg);
             if cfg.open_cache_on_error { let _ = Command::new("explorer.exe").arg(&cfg.cache_dir).spawn(); }
-            show_popup("Ошибка запуска — Tele2Runner", &msg);
+            show_popup(tr_runner(&cfg.language, "launch_err"), &msg);
             return;
         }
     };

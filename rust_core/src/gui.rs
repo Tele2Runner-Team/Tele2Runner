@@ -93,7 +93,7 @@ mod win {
     use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
     use crate::{
-        default_wait_title, tr_ui,
+        check_github_updates, default_wait_title, format_update_message, open_url_in_browser, tr_ui, tr_update,
         archive_all_bins, backup_config_file, benchmark_cache_disk, check_drives_status,
         cleanup_expired_bins, clear_all_bins, clear_log_file, config_path,
         copy_text_to_clipboard, dashboard_status_line, deep_clean_cache,
@@ -905,7 +905,7 @@ mod win {
             let x = (GetSystemMetrics(SM_CXSCREEN) - w) / 2;
             let y = (GetSystemMetrics(SM_CYSCREEN) - h) / 2;
             let hwnd = CreateWindowExW(
-                0, cls.as_ptr(), to_wide("Tele2Runner 1.0 beta 1 — Видео-обучение (6 роликов)").as_ptr(),
+                0, cls.as_ptr(), to_wide("Tele2Runner 1.0 beta 2 — Видео-обучение (6 роликов)").as_ptr(),
                 WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                 x, y, w, h, null_mut(), null_mut(), h_inst, null_mut(),
             );
@@ -1121,6 +1121,7 @@ mod win {
     const ID_TAB4: usize = 2004;
 
     const ID_BTN_SAVE: usize = 2100;
+    const ID_BTN_CHECK_UPDATES: usize = 2105;
     const ID_BTN_CLOSE: usize = 2101;
     const ID_BTN_ARCHIVE: usize = 2102;
     const ID_BTN_CLEAN_TTL: usize = 2103;
@@ -1403,6 +1404,30 @@ mod win {
                         }
                     }
                     ID_BTN_CLOSE => { DestroyWindow(hwnd); }
+                    ID_BTN_CHECK_UPDATES => {
+                        let cfg = st.read_config();
+                        let l = cfg.language.as_str();
+                        match check_github_updates(true) {
+                            Ok(info) => {
+                                let text = format_update_message(&info, l);
+                                if info.has_update {
+                                    let ans = MessageBoxW(
+                                        hwnd,
+                                        to_wide(&text).as_ptr(),
+                                        to_wide(tr_update(l, "title")).as_ptr(),
+                                        0x0000_0004 | 0x0000_0040, // MB_YESNO | MB_ICONINFORMATION
+                                    );
+                                    if ans == 6 { // IDYES
+                                        open_url_in_browser(&info.html_url);
+                                    }
+                                } else {
+                                    msg_box(hwnd, tr_update(l, "title"), &text);
+                                }
+                            }
+                            Err(e) if e == "NONE" => msg_box(hwnd, tr_update(l, "title"), tr_update(l, "no_rel")),
+                            Err(e) => msg_box(hwnd, tr_update(l, "title"), &format!("{}:\n{}", tr_update(l, "err_net"), e)),
+                        }
+                    }
                     ID_BTN_ARCHIVE => {
                         let cfg = st.read_config();
                         let n = archive_all_bins(&cfg);
@@ -1578,7 +1603,7 @@ mod win {
             let f_b = make_font("Segoe UI", 9, false);
             let f_bold = make_font("Segoe UI", 9, true);
 
-            create_child("STATIC", "Tele2Runner 1.0 beta 1 — Full-Rust Ultimate Edition", 0, 0, 20, 8, 620, 22, hwnd, 1, h_inst, f_h);
+            create_child("STATIC", "Tele2Runner 1.0 beta 2 — Full-Rust Ultimate Edition", 0, 0, 20, 8, 620, 22, hwnd, 1, h_inst, f_h);
             create_child("STATIC", &dashboard_status_line(&cfg), 0, 0, 20, 28, 620, 16, hwnd, 2, h_inst, f_b);
 
             // 5 tab buttons
@@ -1736,6 +1761,7 @@ mod win {
             g4.push(create_child("BUTTON", tr_ui(lang, "btn_restart_exp"), BS_PUSHBUTTON | WS_TABSTOP, 0, 520, 396, 120, 28, hwnd, ID_BTN_RESTART_EXP, h_inst, f_b));
 
             // Bottom buttons (always visible)
+            create_child("BUTTON", tr_update(lang, "btn_check"), BS_PUSHBUTTON | WS_TABSTOP, 0, 20, 468, 210, 32, hwnd, ID_BTN_CHECK_UPDATES, h_inst, f_b);
             create_child("BUTTON", tr_ui(lang, "btn_save"), BS_PUSHBUTTON | WS_TABSTOP, 0, 396, 468, 130, 32, hwnd, ID_BTN_SAVE, h_inst, f_bold);
             create_child("BUTTON", tr_ui(lang, "btn_close"), BS_PUSHBUTTON | WS_TABSTOP, 0, 536, 468, 104, 32, hwnd, ID_BTN_CLOSE, h_inst, f_b);
 

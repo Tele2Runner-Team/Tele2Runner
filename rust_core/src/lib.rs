@@ -86,22 +86,22 @@ pub fn default_wait_title(lang: &str) -> &'static str {
 
 pub fn tr_tray_tip(lang: &str) -> &'static str {
     match lang {
-        "en" => "Tele2Runner 1.0 beta 1 Full-Rust Ultimate",
-        "it" => "Tele2Runner 1.0 beta 1 — Edizione Full-Rust",
-        "ja" => "Tele2Runner 1.0 beta 1 Full-Rust 版",
-        "zh" => "Tele2Runner 1.0 beta 1 Full-Rust 版",
-        "de" => "Tele2Runner 1.0 beta 1 Full-Rust Edition",
-        "fr" => "Tele2Runner 1.0 beta 1 — Édition Full-Rust",
-        "es" => "Tele2Runner 1.0 beta 1 Edición Full-Rust",
-        "uk" => "Tele2Runner 1.0 beta 1 Full-Rust Ultimate",
-        _ => "Tele2Runner 1.0 beta 1 Full-Rust Ultimate",
+        "en" => "Tele2Runner 1.0 beta 2 Full-Rust Ultimate",
+        "it" => "Tele2Runner 1.0 beta 2 — Edizione Full-Rust",
+        "ja" => "Tele2Runner 1.0 beta 2 Full-Rust 版",
+        "zh" => "Tele2Runner 1.0 beta 2 Full-Rust 版",
+        "de" => "Tele2Runner 1.0 beta 2 Full-Rust Edition",
+        "fr" => "Tele2Runner 1.0 beta 2 — Édition Full-Rust",
+        "es" => "Tele2Runner 1.0 beta 2 Edición Full-Rust",
+        "uk" => "Tele2Runner 1.0 beta 2 Full-Rust Ultimate",
+        _ => "Tele2Runner 1.0 beta 2 Full-Rust Ultimate",
     }
 }
 
 pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
     match lang {
         "en" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 1 — Settings (Full-Rust Ultimate)",
+            "settings_title" => "Tele2Runner 1.0 beta 2 — Settings (Full-Rust Ultimate)",
             "tab0" => "General",
             "tab1" => "Cache & Speed",
             "tab2" => "Steam",
@@ -177,7 +177,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "it" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 1 — Impostazioni (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0 beta 2 — Impostazioni (Full-Rust)",
             "tab0" => "Generale",
             "tab1" => "Cache e velocità",
             "tab2" => "Steam",
@@ -253,7 +253,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "ja" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 1 — 設定 (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0 beta 2 — 設定 (Full-Rust)",
             "tab0" => "一般",
             "tab1" => "キャッシュと速度",
             "tab2" => "Steam",
@@ -329,7 +329,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "zh" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 1 — 设置 (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0 beta 2 — 设置 (Full-Rust)",
             "tab0" => "常规",
             "tab1" => "缓存与速度",
             "tab2" => "Steam",
@@ -405,7 +405,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "de" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 1 — Einstellungen (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0 beta 2 — Einstellungen (Full-Rust)",
             "tab0" => "Allgemein",
             "tab1" => "Cache & Tempo",
             "tab2" => "Steam",
@@ -481,7 +481,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "fr" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 1 — Paramètres (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0 beta 2 — Paramètres (Full-Rust)",
             "tab0" => "Général",
             "tab1" => "Cache & Vitesse",
             "tab2" => "Steam",
@@ -557,7 +557,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "es" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 1 — Ajustes (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0 beta 2 — Ajustes (Full-Rust)",
             "tab0" => "General",
             "tab1" => "Caché y velocidad",
             "tab2" => "Steam",
@@ -633,7 +633,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "uk" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 1 — Налаштування (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0 beta 2 — Налаштування (Full-Rust)",
             "tab0" => "Основні",
             "tab1" => "Кеш і швидкість",
             "tab2" => "Steam",
@@ -709,7 +709,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         _ => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 1 — Настройки (Full-Rust Ultimate)",
+            "settings_title" => "Tele2Runner 1.0 beta 2 — Настройки (Full-Rust Ultimate)",
             "tab0" => "Основные",
             "tab1" => "Кэш и скорость",
             "tab2" => "Steam",
@@ -1126,6 +1126,496 @@ pub fn tr_tray<'a>(lang: &str, key: &'a str) -> &'a str {
     }
 }
 
+
+pub fn tr_runner<'a>(lang: &str, key: &'a str) -> &'a str {
+    match lang {
+        "en" => match key {
+            "bench_title" => "Benchmark drive D:",
+            "drives_title" => "Check drives",
+            "clean_bins" => "Clear .t2bin",
+            "deleted_files" => "Deleted files",
+            "deep_clean" => "Deep cleanup",
+            "junk_deleted" => "Junk files removed",
+            "freed" => "Freed",
+            "backup_title" => "Config backup",
+            "saved_to" => "Saved to",
+            "backup_err" => "Backup error",
+            "restore_title" => "Restore config",
+            "restored_from" => "Restored from",
+            "err_title" => "Error",
+            "archive_title" => "Archive .t2bin",
+            "archived_files" => "Compressed to .xz",
+            "cache_cleared" => "Cache cleared",
+            "launch_err" => "Launch error — Tele2Runner",
+            "launch_failed" => "Failed to launch",
+            _ => key,
+        },
+        "it" => match key {
+            "bench_title" => "Benchmark unità D:",
+            "drives_title" => "Controlla unità",
+            "clean_bins" => "Pulizia .t2bin",
+            "deleted_files" => "File eliminati",
+            "deep_clean" => "Pulizia profonda",
+            "junk_deleted" => "File inutili rimossi",
+            "freed" => "Spazio liberato",
+            "backup_title" => "Backup config",
+            "saved_to" => "Salvato in",
+            "backup_err" => "Errore backup",
+            "restore_title" => "Ripristino config",
+            "restored_from" => "Ripristinato da",
+            "err_title" => "Errore",
+            "archive_title" => "Archivio .t2bin",
+            "archived_files" => "Compressi in .xz",
+            "cache_cleared" => "Cache pulita",
+            "launch_err" => "Errore avvio — Tele2Runner",
+            "launch_failed" => "Impossibile avviare",
+            _ => key,
+        },
+        "ja" => match key {
+            "bench_title" => "D: ベンチマーク",
+            "drives_title" => "ドライブ確認",
+            "clean_bins" => ".t2bin 削除",
+            "deleted_files" => "削除ファイル数",
+            "deep_clean" => "完全清掃",
+            "junk_deleted" => "不要ファイル削除",
+            "freed" => "解放容量",
+            "backup_title" => "設定バックアップ",
+            "saved_to" => "保存先",
+            "backup_err" => "バックアップエラー",
+            "restore_title" => "設定復元",
+            "restored_from" => "復元元",
+            "err_title" => "エラー",
+            "archive_title" => ".t2bin 圧縮",
+            "archived_files" => ".xz に圧縮",
+            "cache_cleared" => "キャッシュ削除完了",
+            "launch_err" => "起動エラー — Tele2Runner",
+            "launch_failed" => "起動できませんでした",
+            _ => key,
+        },
+        "zh" => match key {
+            "bench_title" => "测速 D: 盘",
+            "drives_title" => "检查磁盘",
+            "clean_bins" => "清理 .t2bin",
+            "deleted_files" => "已删除文件",
+            "deep_clean" => "深度清理",
+            "junk_deleted" => "已清理垃圾文件",
+            "freed" => "释放空间",
+            "backup_title" => "配置备份",
+            "saved_to" => "已保存到",
+            "backup_err" => "备份失败",
+            "restore_title" => "恢复配置",
+            "restored_from" => "恢复自",
+            "err_title" => "错误",
+            "archive_title" => "压缩 .t2bin",
+            "archived_files" => "已压缩为 .xz",
+            "cache_cleared" => "缓存已清空",
+            "launch_err" => "启动错误 — Tele2Runner",
+            "launch_failed" => "无法启动",
+            _ => key,
+        },
+        "de" => match key {
+            "bench_title" => "Benchmark Laufwerk D:",
+            "drives_title" => "Laufwerke prüfen",
+            "clean_bins" => ".t2bin leeren",
+            "deleted_files" => "Gelöschte Dateien",
+            "deep_clean" => "Tiefenreinigung",
+            "junk_deleted" => "Entfernte Müll-Dateien",
+            "freed" => "Freigegeben",
+            "backup_title" => "Konfig-Backup",
+            "saved_to" => "Gespeichert unter",
+            "backup_err" => "Backup-Fehler",
+            "restore_title" => "Wiederherstellen",
+            "restored_from" => "Wiederhergestellt aus",
+            "err_title" => "Fehler",
+            "archive_title" => ".t2bin archivieren",
+            "archived_files" => "In .xz gepackt",
+            "cache_cleared" => "Cache geleert",
+            "launch_err" => "Startfehler — Tele2Runner",
+            "launch_failed" => "Konnte nicht starten",
+            _ => key,
+        },
+        "fr" => match key {
+            "bench_title" => "Benchmark disque D:",
+            "drives_title" => "Vérifier disques",
+            "clean_bins" => "Vider .t2bin",
+            "deleted_files" => "Fichiers supprimés",
+            "deep_clean" => "Nettoyage profond",
+            "junk_deleted" => "Fichiers inutiles supprimés",
+            "freed" => "Espace libéré",
+            "backup_title" => "Sauvegarde config",
+            "saved_to" => "Enregistré dans",
+            "backup_err" => "Erreur de sauvegarde",
+            "restore_title" => "Restauration",
+            "restored_from" => "Restauré depuis",
+            "err_title" => "Erreur",
+            "archive_title" => "Archiver .t2bin",
+            "archived_files" => "Compressés en .xz",
+            "cache_cleared" => "Cache vidé",
+            "launch_err" => "Erreur de lancement — Tele2Runner",
+            "launch_failed" => "Impossible de lancer",
+            _ => key,
+        },
+        "es" => match key {
+            "bench_title" => "Benchmark disco D:",
+            "drives_title" => "Revisar discos",
+            "clean_bins" => "Limpiar .t2bin",
+            "deleted_files" => "Archivos eliminados",
+            "deep_clean" => "Limpieza profunda",
+            "junk_deleted" => "Basura eliminada",
+            "freed" => "Espacio liberado",
+            "backup_title" => "Copia de config",
+            "saved_to" => "Guardado en",
+            "backup_err" => "Error de copia",
+            "restore_title" => "Restaurar config",
+            "restored_from" => "Restaurado desde",
+            "err_title" => "Error",
+            "archive_title" => "Archivar .t2bin",
+            "archived_files" => "Comprimidos a .xz",
+            "cache_cleared" => "Caché limpiada",
+            "launch_err" => "Error al iniciar — Tele2Runner",
+            "launch_failed" => "No se pudo iniciar",
+            _ => key,
+        },
+        "uk" => match key {
+            "bench_title" => "Бенчмарк диска D:",
+            "drives_title" => "Перевірка дисків",
+            "clean_bins" => "Очищення .t2bin",
+            "deleted_files" => "Видалено файлів",
+            "deep_clean" => "Глибока очистка",
+            "junk_deleted" => "Видалено сміття",
+            "freed" => "Звільнено",
+            "backup_title" => "Бекап конфігу",
+            "saved_to" => "Збережено",
+            "backup_err" => "Помилка бекапу",
+            "restore_title" => "Відновлення",
+            "restored_from" => "Відновлено з",
+            "err_title" => "Помилка",
+            "archive_title" => "Архівація .t2bin",
+            "archived_files" => "Стиснуто в .xz",
+            "cache_cleared" => "Кеш очищено",
+            "launch_err" => "Помилка запуску — Tele2Runner",
+            "launch_failed" => "Не вдалося запустити",
+            _ => key,
+        },
+        _ => match key {
+            "bench_title" => "Бенчмарк диска D:",
+            "drives_title" => "Проверка дисков",
+            "clean_bins" => "Очистка .t2bin",
+            "deleted_files" => "Удалено файлов",
+            "deep_clean" => "Глубокая очистка",
+            "junk_deleted" => "Удалено мусорных файлов",
+            "freed" => "Освобождено",
+            "backup_title" => "Бэкап конфига",
+            "saved_to" => "Сохранено",
+            "backup_err" => "Ошибка бэкапа",
+            "restore_title" => "Восстановление",
+            "restored_from" => "Восстановлено из",
+            "err_title" => "Ошибка",
+            "archive_title" => "Архивация .t2bin",
+            "archived_files" => "Сжато файлов в .xz",
+            "cache_cleared" => "Кэш очищен",
+            "launch_err" => "Ошибка запуска — Tele2Runner",
+            "launch_failed" => "Не удалось запустить",
+            _ => key,
+        },
+    }
+}
+
+
+pub const GITHUB_REPO: &str = "gckhjhnhcvz-gif/Tele2Runner";
+pub const APP_SEMVER: &str = "1.0.0-beta.2";
+
+#[derive(Clone, Debug)]
+pub struct UpdateInfo {
+    pub current_version: String,
+    pub latest_tag: String,
+    pub release_name: String,
+    pub html_url: String,
+    pub is_prerelease: bool,
+    pub has_update: bool,
+    pub asset_name: String,
+    pub asset_url: String,
+}
+
+/// Parses versions like "v1.0.0-beta.2", "1.0 beta 2", "1.0.0-rc.1", "1.0.0".
+/// Returns (major, minor, patch, stage_rank, pre_num) where:
+/// dev=0, alpha=1, beta=2, rc=3, stable=4.
+pub fn parse_semver(raw: &str) -> (u32, u32, u32, u32, u32) {
+    let s = raw.trim().trim_start_matches('v').trim_start_matches('V').to_lowercase();
+    let normalized = s.replace(' ', "-");
+    let (core, pre) = match normalized.split_once('-') {
+        Some((c, p)) => (c, p),
+        None => (normalized.as_str(), ""),
+    };
+    let mut nums = core
+        .split('.')
+        .filter_map(|part| part.trim().parse::<u32>().ok());
+    let major = nums.next().unwrap_or(0);
+    let minor = nums.next().unwrap_or(0);
+    let patch = nums.next().unwrap_or(0);
+
+    let (stage, pre_num) = if pre.is_empty() {
+        (4u32, 0u32)
+    } else {
+        let st = if pre.contains("rc") {
+            3
+        } else if pre.contains("beta") {
+            2
+        } else if pre.contains("alpha") {
+            1
+        } else {
+            0
+        };
+        let mut digits = String::new();
+        for ch in pre.chars().rev() {
+            if ch.is_ascii_digit() {
+                digits.push(ch);
+            } else if !digits.is_empty() {
+                break;
+            }
+        }
+        let pn = digits.chars().rev().collect::<String>().parse::<u32>().unwrap_or(0);
+        (st, pn)
+    };
+    (major, minor, patch, stage, pre_num)
+}
+
+pub fn is_newer_version(current: &str, candidate: &str) -> bool {
+    parse_semver(candidate) > parse_semver(current)
+}
+
+pub fn tr_update<'a>(lang: &str, key: &'a str) -> &'a str {
+    match lang {
+        "en" => match key {
+            "btn_check" => "Check updates",
+            "title" => "Tele2Runner — Updates",
+            "up_to_date" => "You are using the latest version!",
+            "available" => "A new version is available on GitHub!",
+            "current" => "Current",
+            "latest" => "Latest",
+            "prerelease" => "Pre-release",
+            "stable" => "Stable",
+            "open_q" => "Open the GitHub release page in your browser?",
+            "err_net" => "Could not check GitHub for updates",
+            "no_rel" => "No releases found on GitHub yet.",
+            _ => key,
+        },
+        "it" => match key {
+            "btn_check" => "Controlla aggiornamenti",
+            "title" => "Tele2Runner — Aggiornamenti",
+            "up_to_date" => "Stai già usando l'ultima versione!",
+            "available" => "Nuova versione disponibile su GitHub!",
+            "current" => "Attuale",
+            "latest" => "Ultima",
+            "prerelease" => "Pre-release",
+            "stable" => "Stabile",
+            "open_q" => "Aprire la pagina della release su GitHub?",
+            "err_net" => "Impossibile verificare gli aggiornamenti su GitHub",
+            "no_rel" => "Nessuna release trovata su GitHub.",
+            _ => key,
+        },
+        "ja" => match key {
+            "btn_check" => "更新を確認",
+            "title" => "Tele2Runner — アップデート",
+            "up_to_date" => "最新バージョンを使用中です！",
+            "available" => "GitHub に新しいバージョンがあります！",
+            "current" => "現在",
+            "latest" => "最新",
+            "prerelease" => "プレリリース",
+            "stable" => "安定版",
+            "open_q" => "GitHub のリリースページをブラウザで開きますか？",
+            "err_net" => "GitHub から更新を確認できませんでした",
+            "no_rel" => "GitHub にリリースが見つかりませんでした。",
+            _ => key,
+        },
+        "zh" => match key {
+            "btn_check" => "检查更新",
+            "title" => "Tele2Runner — 更新检查",
+            "up_to_date" => "当前已是最新版本！",
+            "available" => "GitHub 上有新版本可用！",
+            "current" => "当前版本",
+            "latest" => "最新版本",
+            "prerelease" => "预发布版",
+            "stable" => "正式版",
+            "open_q" => "是否在浏览器中打开 GitHub 发布页面？",
+            "err_net" => "无法连接到 GitHub 检查更新",
+            "no_rel" => "在 GitHub 上未找到任何发布版本。",
+            _ => key,
+        },
+        "de" => match key {
+            "btn_check" => "Nach Updates suchen",
+            "title" => "Tele2Runner — Updates",
+            "up_to_date" => "Du nutzt bereits die neueste Version!",
+            "available" => "Eine neue Version ist auf GitHub verfügbar!",
+            "current" => "Aktuell",
+            "latest" => "Neueste",
+            "prerelease" => "Vorabversion",
+            "stable" => "Stabil",
+            "open_q" => "GitHub-Release-Seite im Browser öffnen?",
+            "err_net" => "Konnte GitHub nicht auf Updates prüfen",
+            "no_rel" => "Noch keine Releases auf GitHub gefunden.",
+            _ => key,
+        },
+        "fr" => match key {
+            "btn_check" => "Vérifier les mises à jour",
+            "title" => "Tele2Runner — Mises à jour",
+            "up_to_date" => "Vous utilisez déjà la dernière version !",
+            "available" => "Une nouvelle version est disponible sur GitHub !",
+            "current" => "Actuelle",
+            "latest" => "Dernière",
+            "prerelease" => "Pré-version",
+            "stable" => "Stable",
+            "open_q" => "Ouvrir la page de release GitHub dans le navigateur ?",
+            "err_net" => "Impossible de vérifier les mises à jour sur GitHub",
+            "no_rel" => "Aucune release trouvée sur GitHub.",
+            _ => key,
+        },
+        "es" => match key {
+            "btn_check" => "Buscar actualizaciones",
+            "title" => "Tele2Runner — Actualizaciones",
+            "up_to_date" => "¡Ya usas la última versión!",
+            "available" => "¡Hay una nueva versión disponible en GitHub!",
+            "current" => "Actual",
+            "latest" => "Última",
+            "prerelease" => "Pre-release",
+            "stable" => "Estable",
+            "open_q" => "¿Abrir la página de release en GitHub?",
+            "err_net" => "No se pudo comprobar actualizaciones en GitHub",
+            "no_rel" => "No se encontraron releases en GitHub.",
+            _ => key,
+        },
+        "uk" => match key {
+            "btn_check" => "Перевірити оновлення",
+            "title" => "Tele2Runner — Оновлення",
+            "up_to_date" => "У вас встановлена найновіша версія!",
+            "available" => "На GitHub доступна нова версія!",
+            "current" => "Поточна",
+            "latest" => "Остання",
+            "prerelease" => "Pre-release",
+            "stable" => "Стабільна",
+            "open_q" => "Відкрити сторінку релізу на GitHub у браузері?",
+            "err_net" => "Не вдалося перевірити оновлення на GitHub",
+            "no_rel" => "На GitHub ще немає релізів.",
+            _ => key,
+        },
+        _ => match key {
+            "btn_check" => "Проверить обновления",
+            "title" => "Tele2Runner — Обновления",
+            "up_to_date" => "У вас установлена последняя версия!",
+            "available" => "На GitHub доступна новая версия!",
+            "current" => "Текущая",
+            "latest" => "Последняя",
+            "prerelease" => "Pre-release",
+            "stable" => "Стабильная",
+            "open_q" => "Открыть страницу релиза на GitHub в браузере?",
+            "err_net" => "Не удалось проверить обновления на GitHub",
+            "no_rel" => "На GitHub пока нет релизов.",
+            _ => key,
+        },
+    }
+}
+
+pub fn open_url_in_browser(url: &str) {
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        let _ = Command::new("cmd")
+            .args(["/C", "start", "", url])
+            .creation_flags(CREATE_NO_WINDOW)
+            .spawn();
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = url;
+    }
+}
+
+pub fn check_github_updates(include_prerelease: bool) -> Result<UpdateInfo, String> {
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        let url = format!("https://api.github.com/repos/{}/releases", GITHUB_REPO);
+        let filter = if include_prerelease {
+            "$r = $all | Where-Object { -not $_.draft } | Select-Object -First 1"
+        } else {
+            "$r = $all | Where-Object { -not $_.draft -and -not $_.prerelease } | Select-Object -First 1"
+        };
+        let ps = format!(
+            "[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; \
+             $h = @{{'User-Agent'='Tele2Runner-Updater'}}; \
+             $all = Invoke-RestMethod -Uri '{}' -Headers $h -TimeoutSec 12; \
+             {}; \
+             if (-not $r) {{ Write-Output 'NONE'; exit 0 }}; \
+             $a = $r.assets | Where-Object {{ $_.name -like '*.py' -or $_.name -like '*.zip' }} | Select-Object -First 1; \
+             $an = if ($a) {{ $a.name }} else {{ '' }}; \
+             $au = if ($a) {{ $a.browser_download_url }} else {{ '' }}; \
+             Write-Output ($r.tag_name + '|' + $r.name + '|' + $r.html_url + '|' + $r.prerelease + '|' + $an + '|' + $au)",
+            url, filter
+        );
+        let out = Command::new("powershell")
+            .args(["-NoProfile", "-WindowStyle", "Hidden", "-Command", &ps])
+            .creation_flags(CREATE_NO_WINDOW)
+            .output()
+            .map_err(|e| e.to_string())?;
+        if !out.status.success() {
+            let err = String::from_utf8_lossy(&out.stderr).trim().to_string();
+            return Err(if err.is_empty() { "PowerShell HTTP request failed".to_string() } else { err });
+        }
+        let line = String::from_utf8_lossy(&out.stdout).lines().next().unwrap_or("").trim().to_string();
+        if line.is_empty() || line == "NONE" {
+            return Err("NONE".to_string());
+        }
+        let parts: Vec<&str> = line.split('|').collect();
+        if parts.len() < 4 {
+            return Err("Invalid GitHub API response".to_string());
+        }
+        let latest_tag = parts[0].trim().to_string();
+        let release_name = parts[1].trim().to_string();
+        let html_url = parts[2].trim().to_string();
+        let is_prerelease = parts[3].trim().eq_ignore_ascii_case("true");
+        let asset_name = parts.get(4).map(|s| s.trim().to_string()).unwrap_or_default();
+        let asset_url = parts.get(5).map(|s| s.trim().to_string()).unwrap_or_default();
+        let has_update = is_newer_version(APP_SEMVER, &latest_tag);
+        Ok(UpdateInfo {
+            current_version: APP_SEMVER.to_string(),
+            latest_tag,
+            release_name,
+            html_url,
+            is_prerelease,
+            has_update,
+            asset_name,
+            asset_url,
+        })
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = include_prerelease;
+        Err("Update checker requires Windows".to_string())
+    }
+}
+
+pub fn format_update_message(info: &UpdateInfo, lang: &str) -> String {
+    let kind = if info.is_prerelease { tr_update(lang, "prerelease") } else { tr_update(lang, "stable") };
+    let mut msg = format!(
+        "{}\n\n{}: v{}\n{}: {} ({})",
+        if info.has_update { tr_update(lang, "available") } else { tr_update(lang, "up_to_date") },
+        tr_update(lang, "current"),
+        info.current_version,
+        tr_update(lang, "latest"),
+        info.latest_tag,
+        kind
+    );
+    if !info.asset_name.is_empty() {
+        msg.push_str(&format!("\nAsset: {}", info.asset_name));
+    }
+    if info.has_update {
+        msg.push_str(&format!("\n\n{}", tr_update(lang, "open_q")));
+    }
+    msg
+}
+
 impl Default for Config {
     fn default() -> Self {
         let base = install_dir();
@@ -1491,7 +1981,7 @@ pub fn get_daily_quote() -> String {
     }
     let (normal, _) = load_quotes_split();
     let quote = if normal.is_empty() {
-        "Tele2Runner 1.0 beta 1 Full-Rust: скорость без Python-интерфейса!".to_string()
+        "Tele2Runner 1.0 beta 2 Full-Rust: скорость без Python-интерфейса!".to_string()
     } else {
         let idx = (today_day_index() as usize) % normal.len();
         normal[idx].clone()
@@ -1541,7 +2031,7 @@ pub fn roll_quote() -> (String, bool) {
         r -= *prob;
     }
     let q = if normal.is_empty() {
-        "Tele2Runner 1.0 beta 1 Full-Rust готов к запуску!".to_string()
+        "Tele2Runner 1.0 beta 2 Full-Rust готов к запуску!".to_string()
     } else {
         let idx = ((rand_f64() * normal.len() as f64) as usize).min(normal.len() - 1);
         normal[idx].clone()
@@ -1751,7 +2241,7 @@ pub fn format_stats_summary(cfg: &Config) -> String {
     let bin_sz = dir_size(&cfg.bin_dir);
     let (clicks, rares) = read_quote_clicks();
     format!(
-        "Tele2Runner 1.0 beta 1 Full-Rust Ultimate\n\n\
+        "Tele2Runner 1.0 beta 2 Full-Rust Ultimate\n\n\
          Виртуальный диск: {}\n\
          Cache: {} ({})\n\
          BinCache: {} ({})\n\

@@ -16,7 +16,7 @@ mod win {
     use std::ptr::{null, null_mut};
 
     use tele2runner_core::{
-        tr_tray, tr_tray_tip,
+        tr_tray, tr_tray_tip, tr_update,
         cleanup_expired_bins, config_path, format_stats_summary, get_daily_quote,
         install_dir, load_config, log_path, quotes_path, roll_quote, stats_path,
     };
@@ -206,6 +206,7 @@ mod win {
                         (ID_SHOW_STATS, tr_tray(tl, "m_stats")),
                         (ID_BENCH, tr_tray(tl, "m_bench")),
                         (ID_CHECK_DRIVES, tr_tray(tl, "m_check_drives")),
+                        (ID_CHECK_UPDATES, tr_update(tl, "btn_check")),
                         (ID_DAILY_QUOTE, tr_tray(tl, "m_daily_quote")),
                         (ID_RANDOM_QUOTE, tr_tray(tl, "m_random_quote")),
                         (0, ""),
@@ -322,7 +323,7 @@ mod win {
             };
             RegisterClassW(&wc);
 
-            let win_title = to_wide("Tele2Runner 1.0 beta 1 Full-Rust Tray");
+            let win_title = to_wide("Tele2Runner 1.0 beta 2 Full-Rust Tray");
             let hwnd = CreateWindowExW(
                 0, class_name.as_ptr(), win_title.as_ptr(),
                 0, 0, 0, 0, 0, null_mut(), null_mut(), h_inst, null_mut(),
