@@ -1121,7 +1121,7 @@ mod win {
     const ID_TAB4: usize = 2004;
 
     const ID_BTN_SAVE: usize = 2100;
-    const ID_BTN_CHECK_UPDATES: usize = 2105;
+    const ID_BTN_CHECK_UPDATES: usize = 2199;
     const ID_BTN_CLOSE: usize = 2101;
     const ID_BTN_ARCHIVE: usize = 2102;
     const ID_BTN_CLEAN_TTL: usize = 2103;
