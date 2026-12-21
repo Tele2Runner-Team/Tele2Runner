@@ -1,0 +1,2 @@
+setup_tele2_runner_ultra_rust_*.py, rust_core/**/*.rs linguist-detectable=true
+assets/** linguist-vendored
