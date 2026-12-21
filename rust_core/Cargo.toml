@@ -1,0 +1,19 @@
+[package]
+name = "tele2runner_core"
+version = "1.0.0-beta.1"
+edition = "2021"
+description = "Tele2Runner 1.0 beta 1 Full-Rust Ultimate edition (zero external crates)"
+
+[[bin]]
+name = "tele2runner_core"
+path = "src/bin/runner.rs"
+
+[[bin]]
+name = "tele2runner_tray"
+path = "src/bin/tray.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+strip = true
