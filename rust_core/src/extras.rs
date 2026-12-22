@@ -308,7 +308,7 @@ mod win {
         let pinned_cnt = cfg.pinned_games.len();
 
         let ach = [
-            (true, "🚀 Инженер Чёрной Мезы — переехал на чистый Rust 1.0 beta 2"),
+            (true, "🚀 Инженер Чёрной Мезы — переехал на чистый Rust 1.0.0"),
             (clicks >= 1, "🎲 Первый клик — покрутил цитату дня или шутку"),
             (clicks >= 10, "📚 Коллекционер — 10+ кликов по цитатам"),
             (rares >= 1, "✨ Ловец удачи — поймал редкую цитату!"),
@@ -332,7 +332,7 @@ mod win {
             let x = (GetSystemMetrics(SM_CXSCREEN) - w) / 2;
             let y = (GetSystemMetrics(SM_CYSCREEN) - h) / 2;
             let hwnd = CreateWindowExW(
-                0, cls.as_ptr(), to_wide("🏆 Достижения и статистика — Tele2Runner 1.0 beta 2").as_ptr(),
+                0, cls.as_ptr(), to_wide("🏆 Достижения и статистика — Tele2Runner 1.0.0").as_ptr(),
                 WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                 x, y, w, h, null_mut(), null_mut(), h_inst, null_mut(),
             );
@@ -570,7 +570,7 @@ mod win {
             let x = (GetSystemMetrics(SM_CXSCREEN) - w) / 2;
             let y = (GetSystemMetrics(SM_CYSCREEN) - h) / 2;
             let hwnd = CreateWindowExW(
-                0, cls.as_ptr(), to_wide("📜 Живые логи — Tele2Runner 1.0 beta 2").as_ptr(),
+                0, cls.as_ptr(), to_wide("📜 Живые логи — Tele2Runner 1.0.0").as_ptr(),
                 WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                 x, y, w, h, null_mut(), null_mut(), h_inst, null_mut(),
             );
@@ -715,7 +715,7 @@ mod win {
             let x = (GetSystemMetrics(SM_CXSCREEN) - w) / 2;
             let y = (GetSystemMetrics(SM_CYSCREEN) - h) / 2;
             let hwnd = CreateWindowExW(
-                0, cls.as_ptr(), to_wide("🚀 Менеджер игр Steam — Tele2Runner 1.0 beta 2").as_ptr(),
+                0, cls.as_ptr(), to_wide("🚀 Менеджер игр Steam — Tele2Runner 1.0.0").as_ptr(),
                 WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                 x, y, w, h, null_mut(), null_mut(), h_inst, null_mut(),
             );

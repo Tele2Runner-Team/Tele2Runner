@@ -325,7 +325,7 @@ mod win {
             };
             RegisterClassW(&wc);
 
-            let win_title = to_wide("Tele2Runner 1.0 beta 2 Full-Rust Tray");
+            let win_title = to_wide("Tele2Runner 1.0.0 Full-Rust Tray");
             let hwnd = CreateWindowExW(
                 0, class_name.as_ptr(), win_title.as_ptr(),
                 0, 0, 0, 0, 0, null_mut(), null_mut(), h_inst, null_mut(),

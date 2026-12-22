@@ -1,7 +1,9 @@
 #![allow(non_snake_case, non_camel_case_types, dead_code, static_mut_refs)]
 
 pub mod gui;
+pub mod diagnostics;
 pub mod extras;
+pub mod i18n;
 pub mod player;
 
 use std::collections::HashMap;
@@ -80,28 +82,28 @@ pub fn default_wait_title(lang: &str) -> &'static str {
         "fr" => "Veuillez patienter…",
         "es" => "Por favor, espere…",
         "uk" => "Будь ласка, зачекайте…",
-        _ => "Пожалуйста, подождите…",
+        _ => crate::i18n::default_wait_title_ext(lang).unwrap_or("Пожалуйста, подождите…"),
     }
 }
 
 pub fn tr_tray_tip(lang: &str) -> &'static str {
     match lang {
-        "en" => "Tele2Runner 1.0 beta 2 Full-Rust Ultimate",
-        "it" => "Tele2Runner 1.0 beta 2 — Edizione Full-Rust",
-        "ja" => "Tele2Runner 1.0 beta 2 Full-Rust 版",
-        "zh" => "Tele2Runner 1.0 beta 2 Full-Rust 版",
-        "de" => "Tele2Runner 1.0 beta 2 Full-Rust Edition",
-        "fr" => "Tele2Runner 1.0 beta 2 — Édition Full-Rust",
-        "es" => "Tele2Runner 1.0 beta 2 Edición Full-Rust",
-        "uk" => "Tele2Runner 1.0 beta 2 Full-Rust Ultimate",
-        _ => "Tele2Runner 1.0 beta 2 Full-Rust Ultimate",
+        "en" => "Tele2Runner 1.0.0 Full-Rust Ultimate",
+        "it" => "Tele2Runner 1.0.0 — Edizione Full-Rust",
+        "ja" => "Tele2Runner 1.0.0 Full-Rust 版",
+        "zh" => "Tele2Runner 1.0.0 Full-Rust 版",
+        "de" => "Tele2Runner 1.0.0 Full-Rust Edition",
+        "fr" => "Tele2Runner 1.0.0 — Édition Full-Rust",
+        "es" => "Tele2Runner 1.0.0 Edición Full-Rust",
+        "uk" => "Tele2Runner 1.0.0 Full-Rust Ultimate",
+        _ => crate::i18n::tr_tray_tip_ext(lang).unwrap_or("Tele2Runner 1.0.0 Full-Rust Ultimate"),
     }
 }
 
 pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
     match lang {
         "en" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 2 — Settings (Full-Rust Ultimate)",
+            "settings_title" => "Tele2Runner 1.0.0 — Settings (Full-Rust Ultimate)",
             "tab0" => "General",
             "tab1" => "Cache & Speed",
             "tab2" => "Steam",
@@ -177,7 +179,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "it" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 2 — Impostazioni (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0.0 — Impostazioni (Full-Rust)",
             "tab0" => "Generale",
             "tab1" => "Cache e velocità",
             "tab2" => "Steam",
@@ -253,7 +255,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "ja" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 2 — 設定 (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0.0 — 設定 (Full-Rust)",
             "tab0" => "一般",
             "tab1" => "キャッシュと速度",
             "tab2" => "Steam",
@@ -329,7 +331,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "zh" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 2 — 设置 (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0.0 — 设置 (Full-Rust)",
             "tab0" => "常规",
             "tab1" => "缓存与速度",
             "tab2" => "Steam",
@@ -405,7 +407,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "de" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 2 — Einstellungen (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0.0 — Einstellungen (Full-Rust)",
             "tab0" => "Allgemein",
             "tab1" => "Cache & Tempo",
             "tab2" => "Steam",
@@ -481,7 +483,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "fr" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 2 — Paramètres (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0.0 — Paramètres (Full-Rust)",
             "tab0" => "Général",
             "tab1" => "Cache & Vitesse",
             "tab2" => "Steam",
@@ -557,7 +559,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "es" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 2 — Ajustes (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0.0 — Ajustes (Full-Rust)",
             "tab0" => "General",
             "tab1" => "Caché y velocidad",
             "tab2" => "Steam",
@@ -633,7 +635,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "uk" => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 2 — Налаштування (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.0.0 — Налаштування (Full-Rust)",
             "tab0" => "Основні",
             "tab1" => "Кеш і швидкість",
             "tab2" => "Steam",
@@ -708,8 +710,8 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             "btn_close" => "Закрити",
             _ => key,
         },
-        _ => match key {
-            "settings_title" => "Tele2Runner 1.0 beta 2 — Настройки (Full-Rust Ultimate)",
+        other => if let Some(s) = crate::i18n::tr_ui_ext(other, key) { s } else { match key {
+            "settings_title" => "Tele2Runner 1.0.0 — Настройки (Full-Rust Ultimate)",
             "tab0" => "Основные",
             "tab1" => "Кэш и скорость",
             "tab2" => "Steam",
@@ -783,7 +785,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             "btn_save" => "Сохранить",
             "btn_close" => "Закрыть",
             _ => key,
-        },
+        } },
     }
 }
 
@@ -1086,7 +1088,7 @@ pub fn tr_tray<'a>(lang: &str, key: &'a str) -> &'a str {
             "p_ttl_msg" => "Видалено застарілих архівів",
             _ => key,
         },
-        _ => match key {
+        other => if let Some(s) = crate::i18n::tr_tray_ext(other, key) { s } else { match key {
             "m_settings" => "Настройки (Rust GUI)",
             "m_preview" => "Полный предпоказ всех функций",
             "m_player" => "Медиа-плеер (5 озвученных уроков)",
@@ -1122,7 +1124,7 @@ pub fn tr_tray<'a>(lang: &str, key: &'a str) -> &'a str {
             "p_ttl" => "Очистка TTL",
             "p_ttl_msg" => "Удалено устаревших архивов",
             _ => key,
-        },
+        } },
     }
 }
 
@@ -1297,7 +1299,7 @@ pub fn tr_runner<'a>(lang: &str, key: &'a str) -> &'a str {
             "launch_failed" => "Не вдалося запустити",
             _ => key,
         },
-        _ => match key {
+        other => if let Some(s) = crate::i18n::tr_runner_ext(other, key) { s } else { match key {
             "bench_title" => "Бенчмарк диска D:",
             "drives_title" => "Проверка дисков",
             "clean_bins" => "Очистка .t2bin",
@@ -1317,13 +1319,13 @@ pub fn tr_runner<'a>(lang: &str, key: &'a str) -> &'a str {
             "launch_err" => "Ошибка запуска — Tele2Runner",
             "launch_failed" => "Не удалось запустить",
             _ => key,
-        },
+        } },
     }
 }
 
 
 pub const GITHUB_REPO: &str = "Tele2Runner-Team/Tele2Runner";
-pub const APP_SEMVER: &str = "1.0.0-beta.2";
+pub const APP_SEMVER: &str = "1.0.0";
 
 #[derive(Clone, Debug)]
 pub struct UpdateInfo {
@@ -1337,7 +1339,7 @@ pub struct UpdateInfo {
     pub asset_url: String,
 }
 
-/// Parses versions like "v1.0.0-beta.2", "1.0 beta 2", "1.0.0-rc.1", "1.0.0".
+/// Parses versions like "v1.0.0", "1.0.0", "1.0.0-rc.1", "1.0.0".
 /// Returns (major, minor, patch, stage_rank, pre_num) where:
 /// dev=0, alpha=1, beta=2, rc=3, stable=4.
 pub fn parse_semver(raw: &str) -> (u32, u32, u32, u32, u32) {
@@ -1498,7 +1500,7 @@ pub fn tr_update<'a>(lang: &str, key: &'a str) -> &'a str {
             "no_rel" => "На GitHub ще немає релізів.",
             _ => key,
         },
-        _ => match key {
+        other => if let Some(s) = crate::i18n::tr_update_ext(other, key) { s } else { match key {
             "btn_check" => "Проверить обновления",
             "title" => "Tele2Runner — Обновления",
             "up_to_date" => "У вас установлена последняя версия!",
@@ -1511,7 +1513,7 @@ pub fn tr_update<'a>(lang: &str, key: &'a str) -> &'a str {
             "err_net" => "Не удалось проверить обновления на GitHub",
             "no_rel" => "На GitHub пока нет релизов.",
             _ => key,
-        },
+        } },
     }
 }
 
@@ -1981,7 +1983,7 @@ pub fn get_daily_quote() -> String {
     }
     let (normal, _) = load_quotes_split();
     let quote = if normal.is_empty() {
-        "Tele2Runner 1.0 beta 2 Full-Rust: скорость без Python-интерфейса!".to_string()
+        "Tele2Runner 1.0.0 Full-Rust: скорость без Python-интерфейса!".to_string()
     } else {
         let idx = (today_day_index() as usize) % normal.len();
         normal[idx].clone()
@@ -2031,7 +2033,7 @@ pub fn roll_quote() -> (String, bool) {
         r -= *prob;
     }
     let q = if normal.is_empty() {
-        "Tele2Runner 1.0 beta 2 Full-Rust готов к запуску!".to_string()
+        "Tele2Runner 1.0.0 Full-Rust готов к запуску!".to_string()
     } else {
         let idx = ((rand_f64() * normal.len() as f64) as usize).min(normal.len() - 1);
         normal[idx].clone()
@@ -2241,7 +2243,7 @@ pub fn format_stats_summary(cfg: &Config) -> String {
     let bin_sz = dir_size(&cfg.bin_dir);
     let (clicks, rares) = read_quote_clicks();
     format!(
-        "Tele2Runner 1.0 beta 2 Full-Rust Ultimate\n\n\
+        "Tele2Runner 1.0.0 Full-Rust Ultimate\n\n\
          Виртуальный диск: {}\n\
          Cache: {} ({})\n\
          BinCache: {} ({})\n\
@@ -2543,17 +2545,7 @@ pub fn dashboard_status_line(cfg: &Config) -> String {
     let d_free = free_space_for("D:\\")
         .map(|(a, _)| human_size(a))
         .unwrap_or_else(|| "?".to_string());
-    let free_word = match cfg.language.as_str() {
-        "en" => "free",
-        "it" => "libero",
-        "ja" => "空き",
-        "zh" => "可用",
-        "de" => "frei",
-        "fr" => "libre",
-        "es" => "libre",
-        "uk" => "вільно",
-        _ => "свободно",
-    };
+    let free_word = crate::i18n::find_language(&cfg.language).free_word;
     format!("Cache: {} | BinCache: {} | D: {} {} | {}: {}", c_sz, b_sz, free_word, d_free, v_root, z_ok)
 }
 

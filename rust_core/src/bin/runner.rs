@@ -221,12 +221,12 @@ fn main() {
         return;
     }
     if args.iter().any(|a| a == "--version") {
-        show_popup("Tele2Runner", "Tele2Runner 1.0 beta 2 Full-Rust Ultimate (0 консолей, 0 Python GUI)");
+        show_popup("Tele2Runner", "Tele2Runner 1.0.0 Full-Rust Ultimate (0 консолей, 0 Python GUI)");
         return;
     }
     if args.iter().any(|a| a == "--preview") {
-        let msg = "Tele2Runner 1.0 beta 2 — Полный предпоказ всех функций:\n\n• Ядро кэширования (0 консолей, чистый Rust + Win32)\n• 5 вкладок настроек (--settings): Основные, Кэш и скорость, Steam, Темы и логи, Профили и ещё\n• 4 темы (Telegram, Dark, Midnight, Light) и 4 быстрых профиля\n• Нативное окно прогресса с GDI-баром, скоростью, ETA, цитатой и троттлингом ~50 мс\n• Нативный медиа-плеер (--player) с 5 озвученными MP4-уроками\n• Анимированное видео-обучение (--tutorial)\n• Бутылка удачи (--bottle) и мини-игра «Поймай пакет (+50 МБ)» (--minigame)\n• Достижения и статистика (--achievements)\n• Менеджер игр Steam с поиском и Pin/Unpin (--steam-manager)\n• Живые логи (--logs), бенчмарк D: (--bench), проверка дисков (--check-drives)\n• Архивация .t2bin (.xz), очистка TTL, глубокая очистка (--deep-clean)\n• Бэкап/восстановление конфига (--backup-config / --restore-backup)\n• Аварийные утилиты: Убить Steam (--kill-steam) и Рестарт Проводника (--restart-explorer)\n• Фирменная иконка tele2runner.ico в трее и меню Проводника";
-        show_popup("Полный предпоказ — Tele2Runner 1.0 beta 2", msg);
+        let msg = "Tele2Runner 1.0.0 — Полный предпоказ всех функций:\n\n• Ядро кэширования (0 консолей, чистый Rust + Win32)\n• 5 вкладок настроек (--settings): Основные, Кэш и скорость, Steam, Темы и логи, Профили и ещё\n• 4 темы (Telegram, Dark, Midnight, Light) и 4 быстрых профиля\n• Нативное окно прогресса с GDI-баром, скоростью, ETA, цитатой и троттлингом ~50 мс\n• Нативный медиа-плеер (--player) с 5 озвученными MP4-уроками\n• Анимированное видео-обучение (--tutorial)\n• Бутылка удачи (--bottle) и мини-игра «Поймай пакет (+50 МБ)» (--minigame)\n• Достижения и статистика (--achievements)\n• Менеджер игр Steam с поиском и Pin/Unpin (--steam-manager)\n• Живые логи (--logs), бенчмарк D: (--bench), проверка дисков (--check-drives)\n• Архивация .t2bin (.xz), очистка TTL, глубокая очистка (--deep-clean)\n• Бэкап/восстановление конфига (--backup-config / --restore-backup)\n• Аварийные утилиты: Убить Steam (--kill-steam) и Рестарт Проводника (--restart-explorer)\n• Фирменная иконка tele2runner.ico в трее и меню Проводника";
+        show_popup("Полный предпоказ — Tele2Runner 1.0.0", msg);
         return;
     }
     if args.iter().any(|a| a == "--player") { open_media_player_window(); return; }
@@ -255,6 +255,12 @@ fn main() {
             Err(e) if e == "NONE" => show_popup(tr_update(l, "title"), tr_update(l, "no_rel")),
             Err(e) => show_popup(tr_update(l, "title"), &format!("{}:\n{}", tr_update(l, "err_net"), e)),
         }
+        return;
+    }
+
+    if args.iter().any(|a| a == "--diag") {
+        let rep = tele2runner_core::diagnostics::run_full_diagnostics(&cfg);
+        show_popup("Tele2Runner 1.0.0 — Diagnostics", &tele2runner_core::diagnostics::format_diagnostic_report(&rep));
         return;
     }
 

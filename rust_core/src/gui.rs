@@ -905,7 +905,7 @@ mod win {
             let x = (GetSystemMetrics(SM_CXSCREEN) - w) / 2;
             let y = (GetSystemMetrics(SM_CYSCREEN) - h) / 2;
             let hwnd = CreateWindowExW(
-                0, cls.as_ptr(), to_wide("Tele2Runner 1.0 beta 2 — Видео-обучение (6 роликов)").as_ptr(),
+                0, cls.as_ptr(), to_wide("Tele2Runner 1.0.0 — Видео-обучение (6 роликов)").as_ptr(),
                 WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                 x, y, w, h, null_mut(), null_mut(), h_inst, null_mut(),
             );
@@ -1161,7 +1161,7 @@ mod win {
     const ID_BTN_RESTART_EXP: usize = 2154;
 
     const THEMES: &[&str] = &["Telegram", "Dark", "Midnight", "Light"];
-    const LANG_CODES: &[&str] = &["ru", "en", "it", "ja", "zh", "de", "fr", "es", "uk"];
+    const LANG_CODES: &[&str] = &["ru", "en", "it", "ja", "zh", "de", "fr", "es", "uk", "pl", "pt", "tr", "ko", "nl", "sv", "cs", "ro", "kk"];
     const LANG_LABELS: &[&str] = &[
         "Русский (ru)",
         "English (en)",
@@ -1172,6 +1172,15 @@ mod win {
         "Français (fr)",
         "Español (es)",
         "Українська (uk)",
+        "Polski (pl)",
+        "Português (pt)",
+        "Türkçe (tr)",
+        "한국어 (ko)",
+        "Nederlands (nl)",
+        "Svenska (sv)",
+        "Čeština (cs)",
+        "Română (ro)",
+        "Қазақша (kk)",
     ];
 
     struct SettingsState {
@@ -1603,7 +1612,7 @@ mod win {
             let f_b = make_font("Segoe UI", 9, false);
             let f_bold = make_font("Segoe UI", 9, true);
 
-            create_child("STATIC", "Tele2Runner 1.0 beta 2 — Full-Rust Ultimate Edition", 0, 0, 20, 8, 620, 22, hwnd, 1, h_inst, f_h);
+            create_child("STATIC", "Tele2Runner 1.0.0 — Full-Rust Ultimate Edition", 0, 0, 20, 8, 620, 22, hwnd, 1, h_inst, f_h);
             create_child("STATIC", &dashboard_status_line(&cfg), 0, 0, 20, 28, 620, 16, hwnd, 2, h_inst, f_b);
 
             // 5 tab buttons
