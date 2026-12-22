@@ -6,7 +6,7 @@ Security updates are provided only for the current stable release of **Tele2Runn
 
 | Version       | Supported          |
 | ------------- | ------------------ |
-| 1.0 >         | :white_check_mark: |
+| 1.1 >         | :white_check_mark: |
 | 1.0.x         | :white_check_mark: |
 | 1.0 beta 1–2  | :x:                |
 | < 1.0         | :x:                |
