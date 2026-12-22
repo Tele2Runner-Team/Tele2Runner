@@ -1322,7 +1322,7 @@ pub fn tr_runner<'a>(lang: &str, key: &'a str) -> &'a str {
 }
 
 
-pub const GITHUB_REPO: &str = "gckhjhnhcvz-gif/Tele2Runner";
+pub const GITHUB_REPO: &str = "Tele2Runner-Team/Tele2Runner";
 pub const APP_SEMVER: &str = "1.0.0-beta.2";
 
 #[derive(Clone, Debug)]
