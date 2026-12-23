@@ -25,5 +25,5 @@ Please include:
 
 ### What to Expect
 - **Acknowledgment:** within **3–5 days** after your report is received.
-- **Assessment & fix:** if the issue is confirmed, we will work on a patch release in the `1.0.x` line and publish an update with credit (if requested).
+- **Assessment & fix:** if the issue is confirmed, we will work on a patch release in the `1.0.x`, `1.1 >` line and publish an update with credit (if requested).
 - **Declined reports:** if the issue is outside scope or cannot be reproduced, we will reply with a brief explanation.
