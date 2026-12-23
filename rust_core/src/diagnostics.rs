@@ -216,7 +216,7 @@ pub fn run_full_diagnostics(cfg: &Config) -> DiagnosticReport {
 
     let health_score = score.clamp(0, 100) as u8;
     DiagnosticReport {
-        app_version: "1.0.0",
+        app_version: "1.2.0",
         language_code: lang_meta.code.to_string(),
         language_name: lang_meta.native_name.to_string(),
         health_score,

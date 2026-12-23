@@ -1,4 +1,4 @@
-// Tele2Runner 1.1.0-closed-beta.1 — Pure-Rust Interval Task Scheduler
+// Tele2Runner 1.2.0-closed-beta.1 — Pure-Rust Interval Task Scheduler
 // Manages recurring local maintenance tasks with zero external crates.
 
 use std::fmt;
@@ -325,7 +325,7 @@ impl TaskScheduler {
     }
 
     pub fn export_config(&self) -> String {
-        let mut out = String::from("# Tele2Runner 1.1.0-closed-beta.1 Task Schedule\n");
+        let mut out = String::from("# Tele2Runner 1.2.0-closed-beta.1 Task Schedule\n");
         for t in &self.tasks {
             out.push_str(&t.serialize_line());
             out.push('\n');
@@ -353,7 +353,7 @@ impl TaskScheduler {
             .duration_since(UNIX_EPOCH)
             .map(|d| d.as_secs())
             .unwrap_or(0);
-        let mut out = String::from("Tele2Runner 1.1.0-closed-beta.1 — Maintenance Scheduler\n\n");
+        let mut out = String::from("Tele2Runner 1.2.0-closed-beta.1 — Maintenance Scheduler\n\n");
         out.push_str("ID              | ENABLED | INTERVAL   | CLI FLAG        | STATE    | DESCRIPTION\n");
         out.push_str("----------------+---------+------------+-----------------+----------+----------------------------\n");
         for t in &self.tasks {

@@ -221,12 +221,12 @@ fn main() {
         return;
     }
     if args.iter().any(|a| a == "--version") {
-        show_popup("Tele2Runner", "Tele2Runner 1.0.0 Full-Rust Ultimate (0 консолей, 0 Python GUI)");
+        show_popup("Tele2Runner", "Tele2Runner 1.2.0 Full-Rust Ultimate (0 консолей, 0 Python GUI)");
         return;
     }
     if args.iter().any(|a| a == "--preview") {
-        let msg = "Tele2Runner 1.0.0 — Полный предпоказ всех функций:\n\n• Ядро кэширования (0 консолей, чистый Rust + Win32)\n• 5 вкладок настроек (--settings): Основные, Кэш и скорость, Steam, Темы и логи, Профили и ещё\n• 4 темы (Telegram, Dark, Midnight, Light) и 4 быстрых профиля\n• Нативное окно прогресса с GDI-баром, скоростью, ETA, цитатой и троттлингом ~50 мс\n• Нативный медиа-плеер (--player) с 5 озвученными MP4-уроками\n• Анимированное видео-обучение (--tutorial)\n• Бутылка удачи (--bottle) и мини-игра «Поймай пакет (+50 МБ)» (--minigame)\n• Достижения и статистика (--achievements)\n• Менеджер игр Steam с поиском и Pin/Unpin (--steam-manager)\n• Живые логи (--logs), бенчмарк D: (--bench), проверка дисков (--check-drives)\n• Архивация .t2bin (.xz), очистка TTL, глубокая очистка (--deep-clean)\n• Бэкап/восстановление конфига (--backup-config / --restore-backup)\n• Аварийные утилиты: Убить Steam (--kill-steam) и Рестарт Проводника (--restart-explorer)\n• Фирменная иконка tele2runner.ico в трее и меню Проводника";
-        show_popup("Полный предпоказ — Tele2Runner 1.0.0", msg);
+        let msg = "Tele2Runner 1.2.0 — Полный предпоказ всех функций:\n\n• Ядро кэширования (0 консолей, чистый Rust + Win32)\n• 5 вкладок настроек (--settings): Основные, Кэш и скорость, Steam, Темы и логи, Профили и ещё\n• 4 темы (Telegram, Dark, Midnight, Light) и 4 быстрых профиля\n• Нативное окно прогресса с GDI-баром, скоростью, ETA, цитатой и троттлингом ~50 мс\n• Нативный медиа-плеер (--player) с 5 озвученными MP4-уроками\n• Анимированное видео-обучение (--tutorial)\n• Бутылка удачи (--bottle) и мини-игра «Поймай пакет (+50 МБ)» (--minigame)\n• Достижения и статистика (--achievements)\n• Менеджер игр Steam с поиском и Pin/Unpin (--steam-manager)\n• Живые логи (--logs), бенчмарк D: (--bench), проверка дисков (--check-drives)\n• Архивация .t2bin (.xz), очистка TTL, глубокая очистка (--deep-clean)\n• Бэкап/восстановление конфига (--backup-config / --restore-backup)\n• Аварийные утилиты: Убить Steam (--kill-steam) и Рестарт Проводника (--restart-explorer)\n• Фирменная иконка tele2runner.ico в трее и меню Проводника";
+        show_popup("Полный предпоказ — Tele2Runner 1.2.0", msg);
         return;
     }
     if args.iter().any(|a| a == "--player") { open_media_player_window(); return; }
@@ -259,50 +259,65 @@ fn main() {
     }
 
     if args.iter().any(|a| a == "--version") {
-        show_popup("Tele2Runner 1.1.0", "Tele2Runner 1.1.0\nBuild: Stable Release 1.1.0\nPure Rust + Native Win32 API (zero external crates)\nModules: 12 | Languages: 18");
+        show_popup("Tele2Runner 1.2.0", "Tele2Runner 1.2.0\nBuild: Stable Release 1.2.0\nPure Rust + Native Win32 API (zero external crates)\nModules: 12 | Languages: 18");
         return;
     }
 
     if args.iter().any(|a| a == "--diag") {
         let rep = tele2runner_core::diagnostics::run_full_diagnostics(&cfg);
-        show_popup("Tele2Runner 1.1.0 — Diagnostics", &tele2runner_core::diagnostics::format_diagnostic_report(&rep));
+        show_popup("Tele2Runner 1.2.0 — Diagnostics", &tele2runner_core::diagnostics::format_diagnostic_report(&rep));
         return;
     }
 
     if args.iter().any(|a| a == "--telemetry") {
         let store = tele2runner_core::telemetry::sample_closed_beta_snapshot();
-        show_popup("Tele2Runner 1.1.0 — Telemetry (Local)", &store.format_summary());
+        show_popup("Tele2Runner 1.2.0 — Telemetry (Local)", &store.format_summary());
         return;
     }
 
     if args.iter().any(|a| a == "--schedule") {
         let sched = tele2runner_core::scheduler::TaskScheduler::default_closed_beta();
-        show_popup("Tele2Runner 1.1.0 — Scheduler", &sched.format_table());
+        show_popup("Tele2Runner 1.2.0 — Scheduler", &sched.format_table());
         return;
     }
 
     if args.iter().any(|a| a == "--profiles") {
-        show_popup("Tele2Runner 1.1.0 — Profiles", &tele2runner_core::profiles::format_presets_table());
+        show_popup("Tele2Runner 1.2.0 — Profiles", &tele2runner_core::profiles::format_presets_table());
         return;
     }
 
-    if args.iter().any(|a| a == "--dev" || a == "--dev-status") {
-        show_popup("Tele2Runner 1.1.0 — Developer Mode", &tele2runner_core::dev_mode::format_dev_status());
+    if args.iter().any(|a| a == "--dev" || a == "--dev-panel") {
+        tele2runner_core::dev_ui_editor::open_dev_panel_window();
+        return;
+    }
+
+    if args.iter().any(|a| a == "--dev-status") {
+        show_popup("Tele2Runner 1.2.0 — Developer Mode", &tele2runner_core::dev_mode::format_dev_status());
+        return;
+    }
+
+    if args.iter().any(|a| a == "--dev-ui-editor") {
+        tele2runner_core::dev_ui_editor::open_dev_ui_editor();
+        return;
+    }
+
+    if args.iter().any(|a| a == "--release-stats") {
+        show_popup("Tele2Runner 1.2.0 — Download Statistics", &tele2runner_core::release_stats::format_release_stats_report());
         return;
     }
 
     if args.iter().any(|a| a == "--ui-config" || a == "--ui") {
-        show_popup("Tele2Runner 1.1.0 — UI Theme & Layout", &tele2runner_core::ui_config::format_ui_config_summary());
+        show_popup("Tele2Runner 1.2.0 — UI Theme & Layout", &tele2runner_core::ui_config::format_ui_config_summary());
         return;
     }
 
     if args.iter().any(|a| a == "--audit") {
-        show_popup("Tele2Runner 1.1.0 — Audit Log", &tele2runner_core::audit_log::sample_audit_report());
+        show_popup("Tele2Runner 1.2.0 — Audit Log", &tele2runner_core::audit_log::sample_audit_report());
         return;
     }
 
     if args.iter().any(|a| a == "--bench-suite") {
-        show_popup("Tele2Runner 1.1.0 — Benchmarks", &tele2runner_core::bench_suite::format_benchmark_report());
+        show_popup("Tele2Runner 1.2.0 — Benchmarks", &tele2runner_core::bench_suite::format_benchmark_report());
         return;
     }
 
@@ -312,7 +327,7 @@ fn main() {
     }
 
     if args.iter().any(|a| a == "--verify") {
-        show_popup("Tele2Runner 1.1.0 — Integrity", &tele2runner_core::integrity::run_self_test());
+        show_popup("Tele2Runner 1.2.0 — Integrity", &tele2runner_core::integrity::run_self_test());
         return;
     }
 

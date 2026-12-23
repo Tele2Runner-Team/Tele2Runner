@@ -415,7 +415,7 @@ mod win {
             let x = (GetSystemMetrics(SM_CXSCREEN) - w) / 2;
             let y = (GetSystemMetrics(SM_CYSCREEN) - h) / 2;
             let hwnd = CreateWindowExW(
-                0, cls.as_ptr(), to_wide("Tele2Runner 1.0.0 — Нативный медиа-плеер (5 уроков)").as_ptr(),
+                0, cls.as_ptr(), to_wide("Tele2Runner 1.2.0 — Нативный медиа-плеер (5 уроков)").as_ptr(),
                 WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                 x, y, w, h, null_mut(), null_mut(), h_inst, null_mut(),
             );
@@ -425,7 +425,7 @@ mod win {
             let f_h = make_font("Segoe UI", 11, true);
             let f_b = make_font("Segoe UI", 9, false);
 
-            create_child("STATIC", "Плейлист уроков 1.0.0:", 0, 0, 16, 14, 200, 22, hwnd, 1, h_inst, f_b);
+            create_child("STATIC", "Плейлист уроков 1.2.0:", 0, 0, 16, 14, 200, 22, hwnd, 1, h_inst, f_b);
             PL_LIST = create_child("LISTBOX", "", LBS_NOTIFY | WS_VSCROLL | WS_BORDER | WS_TABSTOP, WS_EX_CLIENTEDGE, 16, 44, 200, 248, hwnd, ID_PL_LIST, h_inst, f_b);
             for (title, _, _, _, _) in PLAYLIST {
                 let wt = to_wide(title);

@@ -4,6 +4,8 @@ pub mod gui;
 pub mod audit_log;
 pub mod bench_suite;
 pub mod dev_mode;
+pub mod dev_ui_editor;
+pub mod release_stats;
 pub mod diagnostics;
 pub mod integrity;
 pub mod profiles;
@@ -96,22 +98,22 @@ pub fn default_wait_title(lang: &str) -> &'static str {
 
 pub fn tr_tray_tip(lang: &str) -> &'static str {
     match lang {
-        "en" => "Tele2Runner 1.0.0 Full-Rust Ultimate",
-        "it" => "Tele2Runner 1.0.0 — Edizione Full-Rust",
-        "ja" => "Tele2Runner 1.0.0 Full-Rust 版",
-        "zh" => "Tele2Runner 1.0.0 Full-Rust 版",
-        "de" => "Tele2Runner 1.0.0 Full-Rust Edition",
-        "fr" => "Tele2Runner 1.0.0 — Édition Full-Rust",
-        "es" => "Tele2Runner 1.0.0 Edición Full-Rust",
-        "uk" => "Tele2Runner 1.0.0 Full-Rust Ultimate",
-        _ => crate::i18n::tr_tray_tip_ext(lang).unwrap_or("Tele2Runner 1.0.0 Full-Rust Ultimate"),
+        "en" => "Tele2Runner 1.2.0 Full-Rust Ultimate",
+        "it" => "Tele2Runner 1.2.0 — Edizione Full-Rust",
+        "ja" => "Tele2Runner 1.2.0 Full-Rust 版",
+        "zh" => "Tele2Runner 1.2.0 Full-Rust 版",
+        "de" => "Tele2Runner 1.2.0 Full-Rust Edition",
+        "fr" => "Tele2Runner 1.2.0 — Édition Full-Rust",
+        "es" => "Tele2Runner 1.2.0 Edición Full-Rust",
+        "uk" => "Tele2Runner 1.2.0 Full-Rust Ultimate",
+        _ => crate::i18n::tr_tray_tip_ext(lang).unwrap_or("Tele2Runner 1.2.0 Full-Rust Ultimate"),
     }
 }
 
 pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
     match lang {
         "en" => match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Settings (Full-Rust Ultimate)",
+            "settings_title" => "Tele2Runner 1.2.0 — Settings (Full-Rust Ultimate)",
             "tab0" => "General",
             "tab1" => "Cache & Speed",
             "tab2" => "Steam",
@@ -187,7 +189,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "it" => match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Impostazioni (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Impostazioni (Full-Rust)",
             "tab0" => "Generale",
             "tab1" => "Cache e velocità",
             "tab2" => "Steam",
@@ -263,7 +265,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "ja" => match key {
-            "settings_title" => "Tele2Runner 1.0.0 — 設定 (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — 設定 (Full-Rust)",
             "tab0" => "一般",
             "tab1" => "キャッシュと速度",
             "tab2" => "Steam",
@@ -339,7 +341,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "zh" => match key {
-            "settings_title" => "Tele2Runner 1.0.0 — 设置 (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — 设置 (Full-Rust)",
             "tab0" => "常规",
             "tab1" => "缓存与速度",
             "tab2" => "Steam",
@@ -415,7 +417,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "de" => match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Einstellungen (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Einstellungen (Full-Rust)",
             "tab0" => "Allgemein",
             "tab1" => "Cache & Tempo",
             "tab2" => "Steam",
@@ -491,7 +493,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "fr" => match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Paramètres (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Paramètres (Full-Rust)",
             "tab0" => "Général",
             "tab1" => "Cache & Vitesse",
             "tab2" => "Steam",
@@ -567,7 +569,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "es" => match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Ajustes (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Ajustes (Full-Rust)",
             "tab0" => "General",
             "tab1" => "Caché y velocidad",
             "tab2" => "Steam",
@@ -643,7 +645,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         "uk" => match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Налаштування (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Налаштування (Full-Rust)",
             "tab0" => "Основні",
             "tab1" => "Кеш і швидкість",
             "tab2" => "Steam",
@@ -719,7 +721,7 @@ pub fn tr_ui<'a>(lang: &str, key: &'a str) -> &'a str {
             _ => key,
         },
         other => if let Some(s) = crate::i18n::tr_ui_ext(other, key) { s } else { match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Настройки (Full-Rust Ultimate)",
+            "settings_title" => "Tele2Runner 1.2.0 — Настройки (Full-Rust Ultimate)",
             "tab0" => "Основные",
             "tab1" => "Кэш и скорость",
             "tab2" => "Steam",
@@ -1333,7 +1335,7 @@ pub fn tr_runner<'a>(lang: &str, key: &'a str) -> &'a str {
 
 
 pub const GITHUB_REPO: &str = "Tele2Runner-Team/Tele2Runner";
-pub const APP_SEMVER: &str = "1.0.0";
+pub const APP_SEMVER: &str = "1.2.0";
 
 #[derive(Clone, Debug)]
 pub struct UpdateInfo {
@@ -1991,7 +1993,7 @@ pub fn get_daily_quote() -> String {
     }
     let (normal, _) = load_quotes_split();
     let quote = if normal.is_empty() {
-        "Tele2Runner 1.0.0 Full-Rust: скорость без Python-интерфейса!".to_string()
+        "Tele2Runner 1.2.0 Full-Rust: скорость без Python-интерфейса!".to_string()
     } else {
         let idx = (today_day_index() as usize) % normal.len();
         normal[idx].clone()
@@ -2041,7 +2043,7 @@ pub fn roll_quote() -> (String, bool) {
         r -= *prob;
     }
     let q = if normal.is_empty() {
-        "Tele2Runner 1.0.0 Full-Rust готов к запуску!".to_string()
+        "Tele2Runner 1.2.0 Full-Rust готов к запуску!".to_string()
     } else {
         let idx = ((rand_f64() * normal.len() as f64) as usize).min(normal.len() - 1);
         normal[idx].clone()
@@ -2251,7 +2253,7 @@ pub fn format_stats_summary(cfg: &Config) -> String {
     let bin_sz = dir_size(&cfg.bin_dir);
     let (clicks, rares) = read_quote_clicks();
     format!(
-        "Tele2Runner 1.0.0 Full-Rust Ultimate\n\n\
+        "Tele2Runner 1.2.0 Full-Rust Ultimate\n\n\
          Виртуальный диск: {}\n\
          Cache: {} ({})\n\
          BinCache: {} ({})\n\

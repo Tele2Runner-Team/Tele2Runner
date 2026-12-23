@@ -1,4 +1,4 @@
-// Tele2Runner 1.1.0-closed-beta.1 — Pure-Rust Integrity & Checksum Engine
+// Tele2Runner 1.2.0-closed-beta.1 — Pure-Rust Integrity & Checksum Engine
 // Implements standard FIPS 180-4 SHA-256 and IEEE 802.3 CRC-32 with zero external crates.
 
 use std::collections::BTreeMap;
@@ -339,7 +339,7 @@ pub fn run_self_test() -> String {
     let crc_ok = crc_val == 0xcbf43926;
 
     format!(
-        "Tele2Runner 1.1.0-closed-beta.1 — Pure-Rust Integrity Self-Test\n\n\
+        "Tele2Runner 1.2.0-closed-beta.1 — Pure-Rust Integrity Self-Test\n\n\
          SHA-256(\"\")      : {} [{}]\n\
          SHA-256(\"abc\")   : {} [{}]\n\
          CRC-32(\"123456789\"): {:08x} [{}]\n\n\

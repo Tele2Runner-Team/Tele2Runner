@@ -1,4 +1,4 @@
-// Tele2Runner 1.1.0 — Public UI Theme & Layout Customizer
+// Tele2Runner 1.2.0 — Public UI Theme & Layout Customizer
 // Available to all users without GitHub login (zero external crates).
 
 use std::fmt;
@@ -82,7 +82,7 @@ impl Default for UiConfig {
     fn default() -> Self {
         Self {
             theme: UiTheme::Light,
-            custom_title: String::from("Tele2Runner 1.1.0"),
+            custom_title: String::from("Tele2Runner 1.2.0"),
             accent_hex: String::from("#2563EB"),
             font_size_px: 13,
             window_width: 680,
@@ -97,7 +97,7 @@ impl Default for UiConfig {
 impl UiConfig {
     pub fn sanitized(mut self) -> Self {
         if self.custom_title.trim().is_empty() {
-            self.custom_title = String::from("Tele2Runner 1.1.0");
+            self.custom_title = String::from("Tele2Runner 1.2.0");
         }
         if !self.accent_hex.starts_with('#') || self.accent_hex.len() != 7 {
             self.accent_hex = self.theme.palette().2.to_string();
@@ -200,7 +200,7 @@ pub fn format_ui_config_summary() -> String {
     let cfg = load_ui_config();
     let (bg, fg, def_accent) = cfg.theme.palette();
     let mut out = String::new();
-    out.push_str("Tele2Runner 1.1.0 — UI Theme & Layout Config (For Everyone)\n\n");
+    out.push_str("Tele2Runner 1.2.0 — UI Theme & Layout Config (For Everyone)\n\n");
     out.push_str(&format!("Active theme : {} (bg={}, fg={}, default_accent={})\n", cfg.theme, bg, fg, def_accent));
     out.push_str(&format!("Custom title : {}\n", cfg.custom_title));
     out.push_str(&format!("Accent color : {}\n", cfg.accent_hex));

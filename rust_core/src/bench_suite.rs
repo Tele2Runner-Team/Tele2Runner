@@ -1,4 +1,4 @@
-// Tele2Runner 1.1.0 — Pure-Rust Internal Benchmark Suite
+// Tele2Runner 1.2.0 — Pure-Rust Internal Benchmark Suite
 // Times SHA-256, CRC-32, TelemetryStore, TaskScheduler, and CacheProfile engines.
 
 use std::time::Instant;
@@ -142,7 +142,7 @@ pub fn run_all_benchmarks() -> Vec<BenchmarkResult> {
 
 pub fn format_benchmark_report() -> String {
     let results = run_all_benchmarks();
-    let mut out = String::from("Tele2Runner 1.1.0 — Pure-Rust Benchmark Suite\n\n");
+    let mut out = String::from("Tele2Runner 1.2.0 — Pure-Rust Benchmark Suite\n\n");
     out.push_str("BENCHMARK              | ITERS | TOTAL us | AVG us  | OPS/SEC    | MB/SEC\n");
     out.push_str("-----------------------+-------+----------+---------+------------+--------\n");
     for r in &results {

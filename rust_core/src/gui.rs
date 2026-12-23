@@ -905,7 +905,7 @@ mod win {
             let x = (GetSystemMetrics(SM_CXSCREEN) - w) / 2;
             let y = (GetSystemMetrics(SM_CYSCREEN) - h) / 2;
             let hwnd = CreateWindowExW(
-                0, cls.as_ptr(), to_wide("Tele2Runner 1.0.0 — Видео-обучение (6 роликов)").as_ptr(),
+                0, cls.as_ptr(), to_wide("Tele2Runner 1.2.0 — Видео-обучение (6 роликов)").as_ptr(),
                 WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX,
                 x, y, w, h, null_mut(), null_mut(), h_inst, null_mut(),
             );
@@ -1612,7 +1612,7 @@ mod win {
             let f_b = make_font("Segoe UI", 9, false);
             let f_bold = make_font("Segoe UI", 9, true);
 
-            create_child("STATIC", "Tele2Runner 1.0.0 — Full-Rust Ultimate Edition", 0, 0, 20, 8, 620, 22, hwnd, 1, h_inst, f_h);
+            create_child("STATIC", "Tele2Runner 1.2.0 — Full-Rust Ultimate Edition", 0, 0, 20, 8, 620, 22, hwnd, 1, h_inst, f_h);
             create_child("STATIC", &dashboard_status_line(&cfg), 0, 0, 20, 28, 620, 16, hwnd, 2, h_inst, f_b);
 
             // 5 tab buttons

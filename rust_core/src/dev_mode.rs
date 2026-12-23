@@ -1,4 +1,4 @@
-// Tele2Runner 1.1.0 — Developer Mode & GitHub Sign-In Gate
+// Tele2Runner 1.2.0 — Developer Mode & GitHub Sign-In Gate
 // Pure Rust (zero external crates). Never stores raw passwords; uses OAuth Device Flow.
 
 use std::fmt;
@@ -344,7 +344,7 @@ pub fn fetch_github_user(access_token: &str) -> Result<(String, u64), String> {
             "-H",
             "Accept: application/vnd.github+json",
             "-H",
-            "User-Agent: Tele2Runner-ClosedBeta/1.1.0",
+            "User-Agent: Tele2Runner-ClosedBeta/1.2.0",
             "-H",
             &auth_header,
             GITHUB_USER_API_URL,
@@ -367,7 +367,7 @@ pub fn format_dev_status() -> String {
     let session = load_session();
     let access = evaluate_access(DEV_CODE_EDIT_UNLOCKED, session.as_ref());
     let mut out = String::new();
-    out.push_str("Tele2Runner 1.1.0 — Developer Mode\n");
+    out.push_str("Tele2Runner 1.2.0 — Developer Mode\n");
     out.push_str("================================================\n\n");
     out.push_str(&format!("Access Level: {}\n", access.human_label()));
     out.push_str(&format!("Repository:   {} (creator: @{})\n\n", REPO_FULL_NAME, REPO_CREATOR_LOGIN));
@@ -457,7 +457,7 @@ pub fn format_dev_login_output() -> String {
     };
     match request_device_code(&cfg) {
         Ok(dc) => format!(
-            "Tele2Runner 1.1.0 — GitHub Sign-In (Device Flow)\n\n\
+            "Tele2Runner 1.2.0 — GitHub Sign-In (Device Flow)\n\n\
              1. Open: {}\n\
              2. Enter code: {}\n\
              3. Code expires in: {} seconds (poll interval: {}s)\n\n\
@@ -465,7 +465,7 @@ pub fn format_dev_login_output() -> String {
             dc.verification_uri, dc.user_code, dc.expires_in_sec, dc.interval_sec
         ),
         Err(err) => format!(
-            "Tele2Runner 1.1.0 — GitHub Sign-In Setup\n\n{}\n\n\
+            "Tele2Runner 1.2.0 — GitHub Sign-In Setup\n\n{}\n\n\
              Note: passwords are never stored in Tele2Runner. Only a SHA-256 fingerprint\n\
              of the OAuth token is saved locally after verification.\n",
             err
@@ -657,6 +657,7 @@ pub fn open_github_auth_window() {
     let _ = copy_to_clipboard(&dc.user_code);
     open_github_login_browser(&dc.verification_uri);
 
+    #[allow(clashing_extern_declarations)]
     #[link(name = "user32")]
     extern "system" {
         fn RegisterClassW(wc: *const WndClassW) -> u16;

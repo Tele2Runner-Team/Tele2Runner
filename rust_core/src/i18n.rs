@@ -1,6 +1,6 @@
 #![allow(dead_code)]
 
-/// Metadata describing each supported UI language in Tele2Runner 1.0.0.
+/// Metadata describing each supported UI language in Tele2Runner 1.2.0.
 #[derive(Clone, Copy, Debug)]
 pub struct LanguageMeta {
     pub code: &'static str,
@@ -85,15 +85,15 @@ pub fn default_wait_title_ext(lang: &str) -> Option<&'static str> {
 
 pub fn tr_tray_tip_ext(lang: &str) -> Option<&'static str> {
     match lang {
-        "pl" => Some("Tele2Runner 1.0.0 — Edycja Full-Rust"),
-        "pt" => Some("Tele2Runner 1.0.0 — Edição Full-Rust"),
-        "tr" => Some("Tele2Runner 1.0.0 — Full-Rust Sürümü"),
-        "ko" => Some("Tele2Runner 1.0.0 — Full-Rust 에디션"),
-        "nl" => Some("Tele2Runner 1.0.0 — Full-Rust Editie"),
-        "sv" => Some("Tele2Runner 1.0.0 — Full-Rust Utgåva"),
-        "cs" => Some("Tele2Runner 1.0.0 — Edice Full-Rust"),
-        "ro" => Some("Tele2Runner 1.0.0 — Ediția Full-Rust"),
-        "kk" => Some("Tele2Runner 1.0.0 — Full-Rust нұсқасы"),
+        "pl" => Some("Tele2Runner 1.2.0 — Edycja Full-Rust"),
+        "pt" => Some("Tele2Runner 1.2.0 — Edição Full-Rust"),
+        "tr" => Some("Tele2Runner 1.2.0 — Full-Rust Sürümü"),
+        "ko" => Some("Tele2Runner 1.2.0 — Full-Rust 에디션"),
+        "nl" => Some("Tele2Runner 1.2.0 — Full-Rust Editie"),
+        "sv" => Some("Tele2Runner 1.2.0 — Full-Rust Utgåva"),
+        "cs" => Some("Tele2Runner 1.2.0 — Edice Full-Rust"),
+        "ro" => Some("Tele2Runner 1.2.0 — Ediția Full-Rust"),
+        "kk" => Some("Tele2Runner 1.2.0 — Full-Rust нұсқасы"),
         _ => None,
     }
 }
@@ -101,7 +101,7 @@ pub fn tr_tray_tip_ext(lang: &str) -> Option<&'static str> {
 pub fn tr_ui_ext(lang: &str, key: &str) -> Option<&'static str> {
     match lang {
         "pl" => Some(match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Ustawienia (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Ustawienia (Full-Rust)",
             "tab0" => "Ogólne",
             "tab1" => "Pamięć i szybkość",
             "tab2" => "Steam",
@@ -177,7 +177,7 @@ pub fn tr_ui_ext(lang: &str, key: &str) -> Option<&'static str> {
             _ => return None,
         }),
         "pt" => Some(match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Configurações (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Configurações (Full-Rust)",
             "tab0" => "Geral",
             "tab1" => "Cache e velocidade",
             "tab2" => "Steam",
@@ -253,7 +253,7 @@ pub fn tr_ui_ext(lang: &str, key: &str) -> Option<&'static str> {
             _ => return None,
         }),
         "tr" => Some(match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Ayarlar (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Ayarlar (Full-Rust)",
             "tab0" => "Genel",
             "tab1" => "Önbellek ve Hız",
             "tab2" => "Steam",
@@ -329,7 +329,7 @@ pub fn tr_ui_ext(lang: &str, key: &str) -> Option<&'static str> {
             _ => return None,
         }),
         "ko" => Some(match key {
-            "settings_title" => "Tele2Runner 1.0.0 — 설정 (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — 설정 (Full-Rust)",
             "tab0" => "일반",
             "tab1" => "캐시 및 속도",
             "tab2" => "Steam",
@@ -405,7 +405,7 @@ pub fn tr_ui_ext(lang: &str, key: &str) -> Option<&'static str> {
             _ => return None,
         }),
         "nl" => Some(match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Instellingen (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Instellingen (Full-Rust)",
             "tab0" => "Algemeen",
             "tab1" => "Cache & Snelheid",
             "tab2" => "Steam",
@@ -481,7 +481,7 @@ pub fn tr_ui_ext(lang: &str, key: &str) -> Option<&'static str> {
             _ => return None,
         }),
         "sv" => Some(match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Inställningar (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Inställningar (Full-Rust)",
             "tab0" => "Allmänt",
             "tab1" => "Cache & Hastighet",
             "tab2" => "Steam",
@@ -557,7 +557,7 @@ pub fn tr_ui_ext(lang: &str, key: &str) -> Option<&'static str> {
             _ => return None,
         }),
         "cs" => Some(match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Nastavení (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Nastavení (Full-Rust)",
             "tab0" => "Obecné",
             "tab1" => "Cache a rychlost",
             "tab2" => "Steam",
@@ -633,7 +633,7 @@ pub fn tr_ui_ext(lang: &str, key: &str) -> Option<&'static str> {
             _ => return None,
         }),
         "ro" => Some(match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Setări (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Setări (Full-Rust)",
             "tab0" => "General",
             "tab1" => "Cache și viteză",
             "tab2" => "Steam",
@@ -709,7 +709,7 @@ pub fn tr_ui_ext(lang: &str, key: &str) -> Option<&'static str> {
             _ => return None,
         }),
         "kk" => Some(match key {
-            "settings_title" => "Tele2Runner 1.0.0 — Баптаулар (Full-Rust)",
+            "settings_title" => "Tele2Runner 1.2.0 — Баптаулар (Full-Rust)",
             "tab0" => "Негізгі",
             "tab1" => "Кэш және жылдамдық",
             "tab2" => "Steam",

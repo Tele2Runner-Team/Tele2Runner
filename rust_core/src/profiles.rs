@@ -1,4 +1,4 @@
-// Tele2Runner 1.1.0-closed-beta.1 — Caching Profiles & Preset Engine
+// Tele2Runner 1.2.0-closed-beta.1 — Caching Profiles & Preset Engine
 // Provides validated presets, profile diffing, JSON serialization, and recommender.
 
 use std::fmt;
@@ -267,7 +267,7 @@ pub fn recommend_preset(free_disk_gb: u64, on_battery: bool) -> ProfilePreset {
 
 /// Formats all built-in presets for the `--profiles` closed-beta CLI command.
 pub fn format_presets_table() -> String {
-    let mut out = String::from("Tele2Runner 1.1.0-closed-beta.1 — Cache Profiles\n\n");
+    let mut out = String::from("Tele2Runner 1.2.0-closed-beta.1 — Cache Profiles\n\n");
     out.push_str("PRESET      | MAX MB | TTL h | COMP | THR | CLEAN% | VERIFY | LOG\n");
     out.push_str("------------+--------+-------+------+-----+--------+--------+-------\n");
     for preset in ProfilePreset::all() {

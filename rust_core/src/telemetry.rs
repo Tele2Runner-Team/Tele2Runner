@@ -1,4 +1,4 @@
-// Tele2Runner 1.1.0-closed-beta.1 — Local-Only Telemetry & Metrics Engine
+// Tele2Runner 1.2.0-closed-beta.1 — Local-Only Telemetry & Metrics Engine
 // Zero external crates, zero network transmission (strictly local closed-beta diagnostics).
 
 use std::collections::VecDeque;
@@ -446,7 +446,7 @@ impl TelemetryStore {
     pub fn format_summary(&self) -> String {
         let s = self.stats();
         let mut out = String::new();
-        out.push_str("Tele2Runner 1.1.0-closed-beta.1 — Local Telemetry Summary\n");
+        out.push_str("Tele2Runner 1.2.0-closed-beta.1 — Local Telemetry Summary\n");
         out.push_str("Mode: LOCAL ONLY (zero network upload)\n");
         out.push_str(&format!("Recorded events: {} (dropped: {})\n", s.total_events, self.dropped_events));
         out.push_str(&format!("Cache hits / misses: {} / {} ({:.1}% hit rate)\n", s.cache_hits, s.cache_misses, s.hit_rate_percent()));

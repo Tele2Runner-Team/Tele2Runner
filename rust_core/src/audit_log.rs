@@ -1,4 +1,4 @@
-// Tele2Runner 1.1.0 — Structured Local Audit Log Engine
+// Tele2Runner 1.2.0 — Structured Local Audit Log Engine
 // Zero external crates. Includes secret/token redaction and rotation policy.
 
 use std::collections::VecDeque;
@@ -204,13 +204,13 @@ impl AuditLog {
 
 pub fn sample_audit_report() -> String {
     let mut log = AuditLog::new(128, AuditLevel::Info);
-    log.log(AuditLevel::Info, "core", "startup", "Tele2Runner 1.1.0 initialized");
+    log.log(AuditLevel::Info, "core", "startup", "Tele2Runner 1.2.0 initialized");
     log.log(AuditLevel::Info, "i18n", "load", "18 language packs ready");
     log.log(AuditLevel::Info, "integrity", "self_test", "SHA-256 and CRC-32 vectors passed");
     log.log(AuditLevel::Security, "dev_mode", "gate_check", "RepoOwner vs CodeEditor separation active");
     log.log(AuditLevel::Warn, "tray", "env", "TEMP redirected to install drive tmp directory");
     format!(
-        "Tele2Runner 1.1.0 — Local Audit Log\n\
+        "Tele2Runner 1.2.0 — Local Audit Log\n\
          Entries: {} | Security: {} | Warnings: {}\n\n{}",
         log.len(),
         log.count_by_level(AuditLevel::Security),
