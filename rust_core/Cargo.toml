@@ -1,8 +1,8 @@
 [package]
 name = "tele2runner_core"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
-description = "Tele2Runner 1.0.0 Full-Rust Ultimate edition (zero external crates)"
+description = "Tele2Runner 1.1.0 Full-Rust Ultimate Edition (zero external crates)"
 
 [[bin]]
 name = "tele2runner_core"

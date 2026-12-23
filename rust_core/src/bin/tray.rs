@@ -73,7 +73,8 @@ mod win {
     const ID_BOTTLE: usize = 1014;
     const ID_BENCH: usize = 1015;
     const ID_CHECK_DRIVES: usize = 1016;
-    const ID_CHECK_UPDATES: usize = 1099;
+    const ID_DEV_MODE: usize = 1097;
+    const ID_CHECK_UPDATES: usize = 1098;
     const ID_OPEN_Z: usize = 1017;
     const ID_ACH: usize = 1018;
     const ID_MINIGAME: usize = 1019;
@@ -208,6 +209,7 @@ mod win {
                         (ID_BENCH, tr_tray(tl, "m_bench")),
                         (ID_CHECK_DRIVES, tr_tray(tl, "m_check_drives")),
                         (ID_CHECK_UPDATES, tr_update(tl, "btn_check")),
+                        (ID_DEV_MODE, tele2runner_core::dev_mode::tr_dev_button(tl)),
                         (ID_DAILY_QUOTE, tr_tray(tl, "m_daily_quote")),
                         (ID_RANDOM_QUOTE, tr_tray(tl, "m_random_quote")),
                         (0, ""),
@@ -265,6 +267,7 @@ mod win {
                     ID_BENCH => run_core("--bench"),
                     ID_CHECK_DRIVES => run_core("--check-drives"),
                     ID_CHECK_UPDATES => run_core("--check-updates"),
+                    ID_DEV_MODE => run_core(tele2runner_core::dev_mode::dev_button_cli_flag()),
                     ID_OPEN_Z => { let z = format!("{}\\", cfg.virtual_drive.trim().trim_end_matches('\\')); open_path(Path::new(&z)); }
                     ID_SHOW_STATS => msg_box(hwnd, tr_tray(&cfg.language, "p_stats"), &format_stats_summary(&cfg)),
                     ID_DAILY_QUOTE => msg_box(hwnd, tr_tray(&cfg.language, "p_daily"), &get_daily_quote()),

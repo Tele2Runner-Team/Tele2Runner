@@ -1,7 +1,15 @@
 #![allow(non_snake_case, non_camel_case_types, dead_code, static_mut_refs)]
 
 pub mod gui;
+pub mod audit_log;
+pub mod bench_suite;
+pub mod dev_mode;
 pub mod diagnostics;
+pub mod integrity;
+pub mod profiles;
+pub mod scheduler;
+pub mod telemetry;
+pub mod ui_config;
 pub mod extras;
 pub mod i18n;
 pub mod player;
